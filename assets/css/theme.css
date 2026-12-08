@@ -1,0 +1,546 @@
+/* ========================================================================
+   EduLearn LMS - Global Theme Stylesheet (Light & Dark Mode)
+   ======================================================================== */
+
+/* ========== BUTTON FIX: SUBMIT ASSIGNMENT BUTTON TEXT COLOR ========== */
+.submit-assignment-btn,
+.submit-assignment-btn:hover,
+.submit-assignment-btn:focus,
+.submit-assignment-btn:active,
+.btn-primary-glow,
+.btn-primary-glow:hover,
+.btn-primary-glow:focus,
+.btn-primary-glow:active {
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+}
+
+.submit-assignment-btn *,
+.btn-primary-glow * {
+  color: #FFFFFF !important;
+}
+
+.submit-assignment-btn i,
+.submit-assignment-btn svg,
+.btn-primary-glow i,
+.btn-primary-glow svg {
+  color: #FFFFFF !important;
+  fill: currentColor !important;
+}
+
+/* ========== THEME TOGGLE BUTTON STYLING ========== */
+.theme-toggle-btn {
+  cursor: pointer;
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  color: var(--primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  position: relative;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.theme-toggle-btn:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.25);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.theme-toggle-btn i {
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.theme-toggle-btn:hover i {
+  transform: rotate(15deg);
+}
+
+/* Smooth transition for theme switching */
+body, .sidebar, .top-navbar, .glass-card, .stat-card, .modal-content, 
+.navbar-icon-btn, .btn-glass, .form-control-glass, .glass-table, .glass-table th, .glass-table td {
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* ========================================================================
+   COMPLETE APPLICATION-WIDE DARK THEME SPECIFICATION
+   ======================================================================== */
+[data-theme="dark"] {
+  /* Palette Variables */
+  --bg-main: #111827;
+  --bg-card: #1F2937;
+  --bg-card-hover: #263346;
+  
+  --primary: #6366F1;
+  --primary-hover: #4F46E5;
+  --primary-gradient: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+  --welcome-gradient: linear-gradient(135deg, #1e1b4b 0%, #1f2937 100%);
+  
+  --sidebar-bg: #0B1220;
+  --sidebar-border: #1F2937;
+  
+  --color-heading: #F9FAFB;
+  --color-section: #E0E7FF;
+  --color-body: #E5E7EB;
+  --color-muted: #9CA3AF;
+  --color-subtle: #9CA3AF;
+  
+  --border-light: #374151;
+  --border-focus: #6366F1;
+  
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 20px -2px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 12px 32px -4px rgba(0, 0, 0, 0.6);
+  
+  color-scheme: dark;
+}
+
+/* 1. Base Document & Layout */
+[data-theme="dark"] body {
+  background-color: #111827 !important;
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.12) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(79, 70, 229, 0.10) 0px, transparent 50%) !important;
+  color: #E5E7EB !important;
+}
+
+[data-theme="dark"] .main-content {
+  background-color: #111827 !important;
+}
+
+/* 2. Top Navbar */
+[data-theme="dark"] .top-navbar {
+  background: rgba(17, 24, 39, 0.94) !important;
+  backdrop-filter: blur(12px) !important;
+  border-bottom: 1px solid #374151 !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4) !important;
+}
+
+[data-theme="dark"] .page-title {
+  color: #F9FAFB !important;
+}
+
+[data-theme="dark"] .navbar-icon-btn {
+  background: #1F2937 !important;
+  border-color: #374151 !important;
+  color: #E5E7EB !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4) !important;
+}
+
+[data-theme="dark"] .navbar-icon-btn:hover {
+  background: #374151 !important;
+  border-color: #6366F1 !important;
+  color: #93C5FD !important;
+}
+
+[data-theme="dark"] .sidebar-toggle {
+  background: #1F2937 !important;
+  border-color: #374151 !important;
+  color: #F9FAFB !important;
+}
+
+/* 3. Left Sidebar */
+[data-theme="dark"] .sidebar {
+  background: #0B1220 !important;
+  border-right-color: #1F2937 !important;
+  box-shadow: 2px 0 16px rgba(0, 0, 0, 0.5) !important;
+}
+
+[data-theme="dark"] .sidebar-brand {
+  color: #F9FAFB !important;
+  border-bottom-color: #1F2937 !important;
+}
+
+[data-theme="dark"] .sidebar-user {
+  background: #111827 !important;
+  border-bottom-color: #1F2937 !important;
+}
+
+[data-theme="dark"] .sidebar-username {
+  color: #F9FAFB !important;
+}
+
+[data-theme="dark"] .sidebar-role {
+  color: #93C5FD !important;
+}
+
+[data-theme="dark"] .sidebar-nav li a {
+  color: #D1D5DB !important;
+}
+
+[data-theme="dark"] .sidebar-nav li a:hover {
+  color: #FFFFFF !important;
+  background: rgba(99, 102, 241, 0.15) !important;
+}
+
+[data-theme="dark"] .sidebar-nav li a:hover i {
+  color: #93C5FD !important;
+}
+
+[data-theme="dark"] .sidebar-nav li.active a {
+  color: #FFFFFF !important;
+  background: var(--primary-gradient) !important;
+  box-shadow: 0 4px 14px rgba(79, 70, 229, 0.4) !important;
+}
+
+[data-theme="dark"] .sidebar-nav li.active a i {
+  color: #FFFFFF !important;
+}
+
+[data-theme="dark"] .sidebar-footer {
+  background: #0B1220 !important;
+  border-top-color: #1F2937 !important;
+}
+
+[data-theme="dark"] .logout-btn {
+  color: #F87171 !important;
+}
+
+[data-theme="dark"] .logout-btn:hover {
+  background: rgba(220, 38, 38, 0.15) !important;
+  color: #FCA5A5 !important;
+}
+
+/* 4. Cards & Stat Cards */
+[data-theme="dark"] .glass-card {
+  background: #1F2937 !important;
+  border: 1px solid #374151 !important;
+  color: #E5E7EB !important;
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.4) !important;
+}
+
+[data-theme="dark"] .glass-card:hover {
+  border-color: #4B5563 !important;
+  box-shadow: 0 8px 24px -2px rgba(0, 0, 0, 0.5) !important;
+}
+
+[data-theme="dark"] .stat-card {
+  background: #1F2937 !important;
+  border: 1px solid #374151 !important;
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.4) !important;
+}
+
+[data-theme="dark"] .stat-card:hover {
+  border-color: #4B5563 !important;
+}
+
+[data-theme="dark"] .stat-label {
+  color: #9CA3AF !important;
+}
+
+/* Stat card icon containers */
+[data-theme="dark"] .stat-card.blue .stat-icon { background: rgba(37, 99, 235, 0.2) !important; color: #93C5FD !important; }
+[data-theme="dark"] .stat-card.blue .stat-value { color: #93C5FD !important; }
+[data-theme="dark"] .stat-card.orange .stat-icon { background: rgba(234, 88, 12, 0.2) !important; color: #FDBA74 !important; }
+[data-theme="dark"] .stat-card.orange .stat-value { color: #FDBA74 !important; }
+[data-theme="dark"] .stat-card.purple .stat-icon { background: rgba(124, 58, 237, 0.2) !important; color: #C4B5FD !important; }
+[data-theme="dark"] .stat-card.purple .stat-value { color: #C4B5FD !important; }
+[data-theme="dark"] .stat-card.green .stat-icon { background: rgba(5, 150, 105, 0.2) !important; color: #6EE7B7 !important; }
+[data-theme="dark"] .stat-card.green .stat-value { color: #6EE7B7 !important; }
+[data-theme="dark"] .stat-card.red .stat-icon { background: rgba(220, 38, 38, 0.2) !important; color: #FCA5A5 !important; }
+[data-theme="dark"] .stat-card.red .stat-value { color: #FCA5A5 !important; }
+
+/* 5. Welcome Headers & Overriding Inlines */
+[data-theme="dark"] .glass-card[style*="linear-gradient"],
+[data-theme="dark"] .glass-card[style*="linear-gradient(135deg, #eff6ff"] {
+  background: linear-gradient(135deg, #1E1B4B 0%, #1F2937 100%) !important;
+  border-color: #374151 !important;
+}
+
+[data-theme="dark"] .glass-card[style*="linear-gradient"] h1,
+[data-theme="dark"] .glass-card[style*="linear-gradient"] h2,
+[data-theme="dark"] .glass-card[style*="linear-gradient"] h3,
+[data-theme="dark"] .glass-card[style*="linear-gradient"] h4,
+[data-theme="dark"] .glass-card[style*="linear-gradient"] h5,
+[data-theme="dark"] .glass-card[style*="linear-gradient"] p,
+[data-theme="dark"] .glass-card[style*="linear-gradient"] span {
+  color: #F9FAFB !important;
+}
+
+[data-theme="dark"] .rounded-glass,
+[data-theme="dark"] [style*="background: #f8fafc"],
+[data-theme="dark"] [style*="background:#f8fafc"],
+[data-theme="dark"] [style*="background: #ffffff"],
+[data-theme="dark"] [style*="background:#ffffff"] {
+  background: #111827 !important;
+  border-color: #374151 !important;
+  color: #E5E7EB !important;
+}
+
+[data-theme="dark"] [style*="background: rgba(255,255,255"] {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* 6. Typography */
+[data-theme="dark"] h1, 
+[data-theme="dark"] h2, 
+[data-theme="dark"] h3, 
+[data-theme="dark"] h4, 
+[data-theme="dark"] h5, 
+[data-theme="dark"] h6,
+[data-theme="dark"] .fw-bold,
+[data-theme="dark"] .fw-semibold,
+[data-theme="dark"] .course-card-title,
+[data-theme="dark"] .section-title {
+  color: #F9FAFB !important;
+}
+
+[data-theme="dark"] p,
+[data-theme="dark"] span,
+[data-theme="dark"] div,
+[data-theme="dark"] label {
+  color: #E5E7EB;
+}
+
+[data-theme="dark"] .text-secondary,
+[data-theme="dark"] small.text-secondary,
+[data-theme="dark"] span.text-secondary,
+[data-theme="dark"] p.text-secondary {
+  color: #9CA3AF !important;
+}
+
+[data-theme="dark"] .text-dark {
+  color: #F9FAFB !important;
+}
+
+[data-theme="dark"] a:not(.btn-primary-glow):not(.sidebar-nav a):not(.badge):not(.dropdown-item) {
+  color: #93C5FD;
+}
+
+[data-theme="dark"] a:not(.btn-primary-glow):not(.sidebar-nav a):not(.badge):not(.dropdown-item):hover {
+  color: #BFDBFE;
+}
+
+/* 7. Tables */
+[data-theme="dark"] .glass-table,
+[data-theme="dark"] .table,
+[data-theme="dark"] .custom-table {
+  color: #E5E7EB !important;
+  --bs-table-bg: transparent !important;
+  --bs-table-color: #E5E7EB !important;
+  border-color: #374151 !important;
+}
+
+[data-theme="dark"] .glass-table th,
+[data-theme="dark"] .table th,
+[data-theme="dark"] .custom-table th {
+  background: #111827 !important;
+  color: #93C5FD !important;
+  border-bottom: 1px solid #374151 !important;
+}
+
+[data-theme="dark"] .glass-table td,
+[data-theme="dark"] .table td,
+[data-theme="dark"] .custom-table td {
+  background: transparent !important;
+  color: #E5E7EB !important;
+  border-bottom: 1px solid #374151 !important;
+}
+
+[data-theme="dark"] .glass-table tr:hover td,
+[data-theme="dark"] .table tr:hover td,
+[data-theme="dark"] .custom-table tr:hover td {
+  background: rgba(255, 255, 255, 0.04) !important;
+}
+
+/* 8. Forms, Inputs, Selects, Textareas */
+[data-theme="dark"] .form-control,
+[data-theme="dark"] .form-control-glass,
+[data-theme="dark"] .form-select,
+[data-theme="dark"] .form-select-glass,
+[data-theme="dark"] textarea {
+  background-color: #374151 !important;
+  border-color: #4B5563 !important;
+  color: #F9FAFB !important;
+}
+
+[data-theme="dark"] .form-control::placeholder,
+[data-theme="dark"] .form-control-glass::placeholder,
+[data-theme="dark"] textarea::placeholder {
+  color: #9CA3AF !important;
+}
+
+[data-theme="dark"] .form-control:focus,
+[data-theme="dark"] .form-control-glass:focus,
+[data-theme="dark"] .form-select:focus,
+[data-theme="dark"] textarea:focus {
+  background-color: #374151 !important;
+  border-color: #6366F1 !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25) !important;
+}
+
+[data-theme="dark"] .form-label,
+[data-theme="dark"] .form-label-glass {
+  color: #E5E7EB !important;
+}
+
+[data-theme="dark"] .input-group-text {
+  background-color: #1F2937 !important;
+  border-color: #4B5563 !important;
+  color: #93C5FD !important;
+}
+
+[data-theme="dark"] select option {
+  background-color: #1F2937 !important;
+  color: #F9FAFB !important;
+}
+
+/* 9. Buttons */
+[data-theme="dark"] .btn-glass {
+  background: #374151 !important;
+  border-color: #4B5563 !important;
+  color: #E5E7EB !important;
+}
+
+[data-theme="dark"] .btn-glass:hover {
+  background: #4B5563 !important;
+  border-color: #6366F1 !important;
+  color: #FFFFFF !important;
+}
+
+/* 10. Modals */
+[data-theme="dark"] .modal-content,
+[data-theme="dark"] .modal-glass .modal-content {
+  background-color: #1F2937 !important;
+  border-color: #374151 !important;
+  color: #E5E7EB !important;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7) !important;
+}
+
+[data-theme="dark"] .modal-header,
+[data-theme="dark"] .modal-glass .modal-header,
+[data-theme="dark"] .modal-footer,
+[data-theme="dark"] .modal-glass .modal-footer {
+  border-color: #374151 !important;
+}
+
+[data-theme="dark"] .modal-title {
+  color: #F9FAFB !important;
+}
+
+[data-theme="dark"] .btn-close {
+  filter: invert(1) grayscale(100%) brightness(200%) !important;
+}
+
+/* 11. Dropdown Menus */
+[data-theme="dark"] .dropdown-menu {
+  background-color: #1F2937 !important;
+  border-color: #374151 !important;
+  color: #E5E7EB !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5) !important;
+}
+
+[data-theme="dark"] .dropdown-item {
+  color: #E5E7EB !important;
+}
+
+[data-theme="dark"] .dropdown-item:hover,
+[data-theme="dark"] .dropdown-item:focus {
+  background-color: #374151 !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme="dark"] .dropdown-divider {
+  border-color: #374151 !important;
+}
+
+/* 12. Alerts & Notifications */
+[data-theme="dark"] .alert-glass {
+  background: #1F2937 !important;
+  border-color: #374151 !important;
+  color: #E5E7EB !important;
+}
+
+[data-theme="dark"] .alert-glass.success {
+  background: rgba(5, 150, 105, 0.15) !important;
+  border-color: rgba(5, 150, 105, 0.4) !important;
+  color: #6EE7B7 !important;
+}
+
+[data-theme="dark"] .alert-glass.error {
+  background: rgba(220, 38, 38, 0.15) !important;
+  border-color: rgba(220, 38, 38, 0.4) !important;
+  color: #FCA5A5 !important;
+}
+
+[data-theme="dark"] .notification-item {
+  background: #1F2937 !important;
+  border-color: #374151 !important;
+  color: #E5E7EB !important;
+}
+
+[data-theme="dark"] .notification-item.unread {
+  background: #111827 !important;
+  border-left-color: #6366F1 !important;
+}
+
+/* 13. Badges */
+[data-theme="dark"] .badge-blue { background: rgba(37, 99, 235, 0.25) !important; color: #93C5FD !important; border-color: rgba(37, 99, 235, 0.4) !important; }
+[data-theme="dark"] .badge-purple { background: rgba(124, 58, 237, 0.25) !important; color: #C4B5FD !important; border-color: rgba(124, 58, 237, 0.4) !important; }
+[data-theme="dark"] .badge-green { background: rgba(5, 150, 105, 0.25) !important; color: #6EE7B7 !important; border-color: rgba(5, 150, 105, 0.4) !important; }
+[data-theme="dark"] .badge-orange { background: rgba(234, 88, 12, 0.25) !important; color: #FDBA74 !important; border-color: rgba(234, 88, 12, 0.4) !important; }
+[data-theme="dark"] .badge-red { background: rgba(220, 38, 38, 0.25) !important; color: #FCA5A5 !important; border-color: rgba(220, 38, 38, 0.4) !important; }
+
+/* 14. Quizzes & Options */
+[data-theme="dark"] .quiz-option {
+  background: #1F2937 !important;
+  border-color: #374151 !important;
+  color: #E5E7EB !important;
+}
+
+[data-theme="dark"] .quiz-option:hover {
+  background: #374151 !important;
+  border-color: #6366F1 !important;
+}
+
+[data-theme="dark"] .quiz-option.selected {
+  background: rgba(99, 102, 241, 0.25) !important;
+  border-color: #6366F1 !important;
+  color: #C4B5FD !important;
+}
+
+[data-theme="dark"] .quiz-timer {
+  background: rgba(220, 38, 38, 0.2) !important;
+  border-color: rgba(220, 38, 38, 0.4) !important;
+  color: #FCA5A5 !important;
+}
+
+/* 15. File Upload Zones */
+[data-theme="dark"] .upload-zone {
+  border-color: #4B5563 !important;
+  background: rgba(255, 255, 255, 0.02) !important;
+}
+
+[data-theme="dark"] .upload-zone:hover,
+[data-theme="dark"] .upload-zone.dragover {
+  border-color: #6366F1 !important;
+  background: rgba(99, 102, 241, 0.1) !important;
+}
+
+[data-theme="dark"] .file-preview-card {
+  background: #111827 !important;
+  border-color: #374151 !important;
+}
+
+/* 16. Attendance & Calendar widgets */
+[data-theme="dark"] .calendar-day,
+[data-theme="dark"] .attendance-box {
+  background: #1F2937 !important;
+  border-color: #374151 !important;
+}
+
+[data-theme="dark"] .progress-glass {
+  background: #374151 !important;
+}
+
+/* 17. Dividers and Borders */
+[data-theme="dark"] hr,
+[data-theme="dark"] .border-top,
+[data-theme="dark"] .border-bottom,
+[data-theme="dark"] .border-secondary {
+  border-color: #374151 !important;
+}

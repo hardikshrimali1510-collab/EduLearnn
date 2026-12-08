@@ -1,0 +1,59 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 887 >>
+stream
+BT
+/F1 20 Tf
+50 740 Td
+(EduLearn LMS: EduLearn LMS) Tj
+/F1 15 Tf
+0 -35 Td
+(Operating Systems: Process Synchronization & Deadlocks) Tj
+/F2 11 Tf
+0 -30 Td
+(Published by EduLearn Faculty - Academic Learning Resource) Tj
+0 -25 Td
+(---------------------------------------------------------------------------------------------------) Tj
+0 -20 Td
+(1. The Critical Section Problem: Mutual Exclusion, Progress, and Bounded Waiting requirements.) Tj
+0 -20 Td
+(2. Synchronization Primitives: Mutex locks \(binary\) and Counting Semaphores \(P and V operations\).) Tj
+0 -20 Td
+(3. Deadlock Necessary Conditions: Mutual Exclusion, Hold & Wait, No Preemption, Circular Wait.) Tj
+0 -20 Td
+(4. Deadlock Avoidance: Dijkstra Bankers Algorithm using Allocation, Max, and Available matrices.) Tj
+0 -20 Td
+(5. Inter-Process Communication \(IPC\): Shared memory segments and message passing pipelines.) Tj
+ET
+
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000244 00000 n 
+0000000340 00000 n 
+0000000427 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+509
+%%EOF
