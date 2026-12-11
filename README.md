@@ -3,8 +3,11 @@
 
 <p align="center">
   <strong>A Comprehensive Online Learning Management Platform</strong>
-  <br>
-  Manage courses, students, assignments, quizzes, attendance, lectures, and academic performance in one place.
+</p>
+
+<p align="center">
+  Manage courses, students, assignments, quizzes, attendance,
+  lectures, study materials, and academic performance in one place.
 </p>
 
 <p align="center">
@@ -12,7 +15,8 @@
   <img src="https://img.shields.io/badge/MySQL-Database-4479A1?style=for-the-badge&logo=mysql&logoColor=white" />
   <img src="https://img.shields.io/badge/Bootstrap-5.3.3-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white" />
   <img src="https://img.shields.io/badge/JavaScript-Frontend-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" />
-  <img src="https://img.shields.io/badge/Status-Development-orange?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/HTML5-Structure-E34F26?style=for-the-badge&logo=html5&logoColor=white" />
+  <img src="https://img.shields.io/badge/CSS3-Styling-1572B6?style=for-the-badge&logo=css3&logoColor=white" />
 </p>
 
 ---
@@ -21,37 +25,40 @@
 
 1. [About the Project](#-about-the-project)
 2. [Project Objectives](#-project-objectives)
-3. [Key Features](#-key-features)
-4. [User Roles](#-user-roles)
-5. [Student Module](#-student-module)
-6. [Admin Module](#-admin-module)
-7. [Technology Stack](#-technology-stack)
-8. [Project Architecture](#-project-architecture)
-9. [Project Folder Structure](#-project-folder-structure)
-10. [Application Workflow](#-application-workflow)
-11. [Database Management](#-database-management)
-12. [Installation and Setup](#-installation-and-setup)
-13. [Configuration](#-configuration)
-14. [Security Features](#-security-features)
-15. [User Interface and Design](#-user-interface-and-design)
-16. [API Information](#-api-information)
-17. [Future Enhancements](#-future-enhancements)
-18. [Troubleshooting](#-troubleshooting)
-19. [Contributing](#-contributing)
-20. [Author](#-author)
-21. [License](#-license)
+3. [Problem Statement](#-problem-statement)
+4. [Proposed Solution](#-proposed-solution)
+5. [Key Features](#-key-features)
+6. [User Roles](#-user-roles)
+7. [Student Module](#-student-module)
+8. [Admin Module](#-admin-module)
+9. [Technology Stack](#-technology-stack)
+10. [Project Architecture](#-project-architecture)
+11. [Project Folder Structure](#-project-folder-structure)
+12. [Application Workflow](#-application-workflow)
+13. [Database Management](#-database-management)
+14. [Installation and Setup](#-installation-and-setup)
+15. [Configuration](#-configuration)
+16. [Security Features](#-security-features)
+17. [User Interface and Design](#-user-interface-and-design)
+18. [API Information](#-api-information)
+19. [Testing](#-testing)
+20. [Troubleshooting](#-troubleshooting)
+21. [Future Enhancements](#-future-enhancements)
+22. [Contributing](#-contributing)
+23. [Author](#-author)
+24. [License](#-license)
 
 ---
 
 ## 📖 About the Project
 
-**EduLearn** is a web-based Student Learning Management System (LMS) designed to simplify and improve the digital learning experience for students and educational administrators.
+**EduLearn** is a web-based Student Learning Management System (SLMS) designed to simplify and enhance the digital learning experience for students and educational administrators.
 
 The platform provides a centralized environment where students can access educational resources, enroll in courses, attend live lectures, watch recorded lectures, complete assignments, attempt online quizzes, monitor attendance, and track their academic performance.
 
-The system also provides an administrative portal that allows administrators to manage students, courses, learning resources, quizzes, and other academic activities.
+EduLearn also provides a dedicated administrative portal that allows administrators to manage students, courses, quizzes, lectures, study materials, and other academic activities.
 
-EduLearn aims to make education more accessible, organized, interactive, and efficient through a user-friendly digital platform.
+The main goal of EduLearn is to make education more accessible, organized, interactive, and efficient through a modern digital learning platform.
 
 ### 🌟 Project Overview
 
@@ -62,10 +69,11 @@ EduLearn aims to make education more accessible, organized, interactive, and eff
 | Category | Education / E-Learning |
 | Application | Student Learning Management System |
 | Backend | PHP |
-| Frontend | HTML, CSS, JavaScript |
+| Frontend | HTML5, CSS3, JavaScript |
 | Database | MySQL |
-| UI Framework | Bootstrap 5 |
+| UI Framework | Bootstrap 5.3.3 |
 | Icons | Bootstrap Icons |
+| Database Connectivity | PHP PDO |
 | Architecture | Client-Server Architecture |
 | Repository | GitHub |
 
@@ -73,100 +81,142 @@ EduLearn aims to make education more accessible, organized, interactive, and eff
 
 ## 🎯 Project Objectives
 
-The main objectives of EduLearn are:
+The primary objectives of EduLearn are:
 
-- Provide a centralized platform for online learning.
+- Provide a centralized online learning platform.
 - Simplify student registration and authentication.
-- Allow students to discover and enroll in available courses.
+- Allow students to browse and enroll in courses.
 - Provide access to live and recorded lectures.
-- Make assignment submission and evaluation easier.
+- Make assignment submission easier.
 - Conduct online quizzes and examinations.
-- Track student attendance and academic performance.
-- Provide administrators with centralized academic management.
-- Improve communication through notifications and announcements.
-- Create an organized and accessible digital learning environment.
+- Track student attendance.
+- Monitor academic performance and grades.
+- Provide administrators with centralized management.
+- Improve communication through notifications.
+- Provide a responsive and user-friendly interface.
+- Reduce manual academic management activities.
+
+---
+
+## ❗ Problem Statement
+
+Traditional educational management often involves multiple disconnected systems for handling courses, assignments, attendance, examinations, and academic records.
+
+This creates several challenges:
+
+- Students may find it difficult to access all learning resources in one place.
+- Assignment deadlines and submissions can be difficult to manage.
+- Attendance tracking may require manual effort.
+- Students may not have centralized access to academic results.
+- Administrators need to manage multiple academic activities separately.
+- Important announcements and updates can be missed.
+
+EduLearn addresses these challenges through a centralized digital learning management platform.
+
+---
+
+## 💡 Proposed Solution
+
+EduLearn provides an integrated platform that connects students and administrators.
+
+The platform offers:
+
+- Centralized course management.
+- Online learning resources.
+- Live and recorded lectures.
+- Assignment management.
+- Online quiz and examination functionality.
+- Attendance monitoring.
+- Academic performance reports.
+- Notifications and announcements.
+- Dedicated student and administrator dashboards.
+
+This helps create a more organized and efficient learning environment.
 
 ---
 
 ## 🚀 Key Features
-
-EduLearn includes the following major functionalities:
 
 | Feature | Description |
 |---|---|
 | Student Registration | Allows new students to create accounts. |
 | Student Login | Secure student authentication. |
 | Admin Login | Separate administrator authentication. |
-| Dashboard | Displays relevant academic information and activities. |
+| Student Dashboard | Displays important academic information. |
 | Course Management | Browse, view, and enroll in courses. |
-| Course Progress | Monitor learning progress through progress indicators. |
-| Live Lectures | View live and upcoming lecture information. |
-| Recorded Lectures | Access recorded educational lectures. |
-| Study Materials | Access educational resources and uploaded materials. |
-| Assignments | View assignments, deadlines, and submit work. |
-| Online Quizzes | Attempt multiple-choice quizzes. |
-| Quiz Results | View quiz scores and performance. |
+| Course Progress | Monitor learning progress. |
+| Live Lectures | Access scheduled live learning sessions. |
+| Recorded Lectures | Watch recorded educational videos. |
+| Study Materials | Access educational resources and documents. |
+| Assignments | View, submit, and track assignments. |
+| Online Quizzes | Attempt online multiple-choice quizzes. |
+| Automatic Evaluation | Calculate quiz scores automatically. |
 | Attendance Management | Monitor attendance records and percentages. |
-| Academic Reports | View grades, GPA, and course-wise performance. |
-| Notifications | Receive announcements and important updates. |
+| Academic Reports | View grades and academic performance. |
+| Notifications | Receive academic announcements and updates. |
 | Profile Management | Manage student profile information. |
-| Admin Management | Manage academic content and student information. |
-| Responsive Interface | Adaptable interface using Bootstrap. |
+| Admin Dashboard | Centralized administrative management. |
+| Responsive Interface | Adaptable interface for different screen sizes. |
+| Theme Switching | Switch between supported light and dark themes. |
 
 ---
 
 ## 👥 User Roles
 
-EduLearn provides two separate user roles.
+EduLearn provides two primary user roles.
 
 ### 1. Student
 
-Students use the platform to access learning resources and manage their academic activities.
+Students use the platform to access educational resources and manage their academic activities.
 
-Students can:
+Student functionalities:
 
-- Register for an account.
-- Log in to their personal dashboard.
+- Create a student account.
+- Log in using registered credentials.
+- Access a personalized dashboard.
 - Browse available courses.
 - Enroll in courses.
 - View enrolled courses.
-- Monitor course completion progress.
-- Access live lectures.
+- Monitor course progress.
+- Attend scheduled live lectures.
 - Watch recorded lectures.
-- Download or access study materials.
+- Access study materials.
 - View and submit assignments.
+- Upload assignment files.
 - Attempt online quizzes.
-- Check quiz results.
-- Monitor attendance.
-- View academic performance.
+- View quiz results.
+- Check attendance records.
+- Monitor academic performance.
 - Receive notifications.
 - Manage profile information.
 
 ### 2. Administrator
 
-Administrators manage the educational platform and its academic content.
+Administrators manage the learning platform and academic resources.
 
-Administrative capabilities include:
+Administrative functionalities:
 
-- Access the admin dashboard.
-- Monitor student information.
+- Access the admin login portal.
+- View the admin dashboard.
 - Manage student records.
 - Manage available courses.
+- Upload educational resources.
 - Create and manage quizzes.
-- Upload study materials.
-- Manage live lectures.
-- Monitor academic activities.
-- Review platform information and student registrations.
+- Manage quiz questions.
+- Schedule live lectures.
+- Manage academic activities.
+- Review student submissions.
+- Monitor student performance and attendance.
 
 ---
 
-## 🎓 Student Module
+# 🎓 Student Module
 
-The Student Module is designed to provide a complete learning experience.
+The Student Module provides a complete digital learning environment.
 
 ### 1. Student Registration
 
-New users can create an account by providing:
+New students can create an account by providing information such as:
 
 - Full Name
 - Email Address
@@ -175,39 +225,40 @@ New users can create an account by providing:
 - Password
 - Confirm Password
 
-The registration process includes:
+Registration functionality includes:
 
 - Required-field validation.
 - Email format validation.
 - Duplicate email checking.
 - Password confirmation.
-- Minimum password length validation.
-- Automatic student ID generation.
-
-After successful registration, students can log in using their credentials.
+- Password length validation.
+- Student ID generation.
 
 ### 2. Student Authentication
 
-The student authentication system provides:
+The authentication module provides:
 
 - Email and password login.
-- Account status verification.
 - Password verification.
+- Account verification.
 - Session-based authentication.
-- Automatic redirection to the student dashboard.
-- Separate student and administrator sessions.
+- Student dashboard redirection.
+- Separation of student and administrator sessions.
 
 ### 3. Student Dashboard
 
-The dashboard provides an overview of important academic information, including:
+The dashboard provides an overview of important academic information.
 
-- Number of enrolled courses.
-- Pending assignments.
-- Live and upcoming lectures.
-- Available quizzes.
+Dashboard information includes:
+
 - Enrolled courses.
+- Pending assignments.
+- Available quizzes.
+- Upcoming lectures.
 - Course progress.
-- Upcoming academic activities.
+- Academic statistics.
+- Recent activities.
+- Important notifications.
 
 ### 4. Course Management
 
@@ -216,108 +267,142 @@ Students can explore and manage their courses.
 Functionalities include:
 
 - Browse available courses.
-- Search courses.
+- Search for courses.
 - View course details.
-- View course code and description.
+- Check course descriptions.
+- View course codes.
 - Check instructor information.
 - View course duration and credits.
-- Check lecture and study material counts.
 - Enroll in available courses.
-- View enrollment status.
-- Monitor course progress.
+- Monitor enrollment status.
+- Track course progress.
 
 ### 5. Live Lectures
 
-The platform provides live lecture management and information.
+The live lecture module helps students participate in scheduled learning sessions.
 
-Students can:
+Features include:
 
-- View live lectures.
-- View upcoming lectures.
+- View scheduled lectures.
 - Check lecture topics.
-- View scheduled lecture information.
-- Identify live, upcoming, and completed lecture statuses.
+- View lecture timings.
+- Check lecture status.
+- Access live learning sessions.
+- View upcoming lecture information.
 
 ### 6. Recorded Lectures
 
-Students can access previously recorded educational lectures associated with their courses.
+Students can access recorded educational lectures.
+
+Features include:
+
+- Browse recorded lectures.
+- View course-related recordings.
+- Watch lectures at convenient times.
+- Revisit previously covered topics.
+- Maintain continuous learning progress.
 
 ### 7. Study Materials
 
 The study material module provides access to educational resources.
 
-Resources may include:
+Supported educational resources may include:
 
 - PDF documents.
 - Study notes.
-- Textbooks.
-- Course-related learning materials.
+- Course-related documents.
+- Educational materials.
+- Learning resources.
 
 ### 8. Assignment Management
 
 The assignment module helps students manage academic tasks.
 
-Functionalities include:
+Features include:
 
 - View available assignments.
-- Check assignment descriptions.
-- View assignment deadlines.
-- Submit assignments.
-- Upload assignment files.
-- View submission and grading information.
+- Read assignment descriptions.
+- Check assignment deadlines.
+- Download assignment instructions.
+- Upload completed assignments.
+- Submit assignment files.
+- Check submission status.
+- View grades and faculty feedback.
 
-### 9. Quiz and Examination System
+Supported upload formats include PDF, DOC, DOCX, and ZIP where permitted by the application.
 
-EduLearn provides an online quiz system.
+### 9. Online Quiz and Examination System
+
+EduLearn provides an online assessment system.
 
 Features include:
 
-- Access available quizzes.
+- View available quizzes.
 - Attempt multiple-choice questions.
 - Participate in timed quizzes.
+- Navigate quiz questions.
 - Submit quiz answers.
-- View quiz scores.
+- Automatic score calculation.
+- View quiz percentages.
 - Review examination results.
 
 ### 10. Attendance Management
 
 Students can monitor their attendance records.
 
-The attendance module is designed to provide:
+Features include:
 
-- Course-wise attendance information.
-- Attendance percentage.
+- Course-wise attendance.
 - Attendance history.
-- Calendar-based attendance information.
+- Attendance percentage.
+- Daily attendance information.
+- Live lecture attendance records.
 
 ### 11. Academic Performance
 
-Students can monitor their academic performance through:
+The academic performance module helps students understand their progress.
+
+Features include:
 
 - Course-wise grades.
+- Quiz scores.
+- Assignment grades.
 - GPA information.
-- Performance reports.
-- Academic progress indicators.
-- Visual performance charts.
+- Academic performance reports.
+- Learning progress indicators.
+- Visual performance statistics.
 
-### 12. Notifications
+### 12. Notifications and Announcements
 
-The notification system helps students stay informed about:
+The notification system helps students remain informed.
 
-- Course announcements.
+Notification categories include:
+
+- Announcements.
+- Assignments.
+- Quizzes.
+- Lectures.
+- General alerts.
 - Important academic updates.
-- Assignment-related information.
-- Other platform notifications.
+
+Students can manage read and unread notifications.
 
 ### 13. Profile Management
 
-Students can manage their personal profile information and profile details.
+Students can manage their personal information.
+
+Profile functionality includes:
+
+- View profile details.
+- Update personal information.
+- Manage profile information.
+- Upload and manage profile avatars.
 
 ---
 
-## 🛠️ Admin Module
+# 🛠️ Admin Module
 
-The Admin Module provides administrative control over the learning management platform.
+The Admin Module provides centralized control over the learning management platform.
 
 ### 1. Admin Authentication
 
@@ -325,183 +410,208 @@ Administrators have a separate login interface.
 
 Features include:
 
-- Email-based authentication.
+- Admin email authentication.
 - Password verification.
 - Session management.
-- Role-based access separation.
-- Automatic redirection to the admin dashboard.
+- Separate admin access.
+- Dashboard redirection.
 
 ### 2. Admin Dashboard
 
-The dashboard provides an overview of important platform information.
+The administrator dashboard provides an overview of platform activities.
 
-It includes administrative shortcuts and information related to:
+It includes information related to:
 
-- Student registrations.
-- Student records.
-- Courses.
-- Study materials.
-- Quiz management.
-- Live lectures.
+- Registered students.
+- Available courses.
+- Online quizzes.
+- Lectures and study materials.
 - Academic activities.
 
 ### 3. Student Management
 
-Administrators can access the student management section to view and manage student information.
+Administrators can access and manage student information.
+
+Functionalities include:
+
+- View registered students.
+- Review student records.
+- Monitor student information.
+- Manage student-related academic activities.
 
 ### 4. Course Management
 
-Administrators can manage educational courses and their related information.
+Administrators manage educational courses and their information.
+
+Course-related information includes:
+
+- Course title.
+- Course code.
+- Course description.
+- Instructor information.
+- Course duration.
+- Course credits.
+- Enrollment information.
 
 ### 5. Study Material Management
 
-Administrators can upload learning resources such as:
-
-- Study notes.
-- Educational documents.
-- Course materials.
-- Textbooks.
-
-### 6. Quiz Management
-
-The Quiz Builder provides functionality for creating and managing quizzes.
+Administrators can manage educational resources.
 
 Features include:
 
-- Creating quizzes.
-- Configuring quiz information.
-- Managing multiple-choice questions.
-- Setting quiz timing.
-- Reviewing quiz scores.
+- Upload study materials.
+- Manage course-related resources.
+- Organize educational documents.
+- Provide learning resources to students.
+
+### 6. Quiz Management
+
+The Quiz Builder allows administrators to create and manage assessments.
+
+Features include:
+
+- Create quizzes.
+- Configure quiz information.
+- Add multiple-choice questions.
+- Configure quiz timing.
+- Manage quiz questions.
+- Review quiz results.
 
 ### 7. Live Lecture Management
 
-Administrators can manage live lecture information, including:
+Administrators can manage lecture information.
+
+Lecture management includes:
 
 - Lecture topics.
 - Course association.
 - Faculty information.
 - Scheduled dates.
+- Lecture timing.
 - Lecture status.
+- Live session information.
 
 ---
 
-## 💻 Technology Stack
+# 💻 Technology Stack
 
-EduLearn uses the following technologies:
+EduLearn uses modern web development technologies.
 
-### Frontend Technologies
+## Frontend Technologies
 
 | Technology | Purpose |
 |---|---|
-| HTML5 | Website structure and content. |
+| HTML5 | Structure and content of web pages. |
 | CSS3 | Styling and visual presentation. |
-| JavaScript | Client-side interactions and dynamic functionality. |
+| JavaScript | Client-side interactions. |
 | Bootstrap 5.3.3 | Responsive layouts and UI components. |
 | Bootstrap Icons 1.11.3 | Interface icons. |
 
-### Backend Technologies
+## Backend Technologies
 
 | Technology | Purpose |
 |---|---|
-| PHP | Server-side programming and application logic. |
-| PDO | Database connectivity and database operations. |
+| PHP | Server-side programming. |
+| PDO | Database connectivity. |
 | MySQL | Relational database management. |
 
-### Development Tools
+## Development Tools
 
 | Tool | Purpose |
 |---|---|
 | Visual Studio Code | Code editor. |
 | XAMPP | Local development environment. |
-| Apache | Local web server. |
+| Apache | Web server. |
 | phpMyAdmin | Database administration. |
 | Git | Version control. |
-| GitHub | Source code hosting and collaboration. |
+| GitHub | Source code hosting. |
 
-### External Libraries
+## External Libraries
 
-The project uses CDN-based libraries:
+The project uses CDN-based libraries.
 
 **Bootstrap CSS**
-```text
+
+```html
 https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css
 ```
 
 **Bootstrap JavaScript**
-```text
+
+```html
 https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js
 ```
 
 **Bootstrap Icons**
-```text
+
+```html
 https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css
 ```
 
 ---
 
-## 🏗️ Project Architecture
+# 🏗️ Project Architecture
 
 EduLearn follows a client-server architecture.
 
 ### Architecture Overview
 
 ```text
-                USER
-                  |
-                  |
-          Web Browser
-                  |
-                  |
-          Frontend Interface
-       HTML / CSS / Bootstrap
-             JavaScript
-                  |
-                  |
-            Apache Server
-                  |
-                  |
-             PHP Backend
-                  |
-          -----------------
-          |               |
-      Student Module   Admin Module
-          |               |
-          |               |
-          ------- PDO -----
-                  |
-                  |
-             MySQL Database
-                  |
-          -------------------
-          |        |        |
-       Students  Courses  Assignments
-          |        |        |
-        Quizzes  Lectures  Attendance
-                  |
-                  |
-          Application Response
-                  |
-                  |
-             Web Browser
+                  USER
+                    |
+                    |
+               Web Browser
+                    |
+                    |
+             Frontend Interface
+            HTML / CSS / Bootstrap
+                 JavaScript
+                    |
+                    |
+               Apache Server
+                    |
+                    |
+                PHP Backend
+                    |
+          ---------------------
+          |                   |
+     Student Module       Admin Module
+          |                   |
+          |                   |
+          -------- PDO --------
+                    |
+                    |
+              MySQL Database
+                    |
+          ---------------------
+          |         |         |
+       Students   Courses   Assignments
+          |         |         |
+        Quizzes   Lectures  Attendance
+                    |
+                    |
+            Application Response
+                    |
+                    |
+               Web Browser
 ```
 
 ### Working Process
 
 1. A user opens the EduLearn website.
 2. The user selects the Student or Admin portal.
-3. The frontend sends authentication information to the PHP backend.
-4. PHP validates the provided credentials.
+3. The frontend sends information to the PHP backend.
+4. PHP processes the request.
 5. PDO communicates with the MySQL database.
-6. The application verifies the user's account and role.
-7. A session is created after successful authentication.
+6. The application validates the user and requested operation.
+7. A session is maintained after successful authentication.
 8. The appropriate dashboard is displayed.
-9. Users perform their respective academic or administrative activities.
+9. Users perform their academic or administrative activities.
 10. Updated information is stored in the database.
 
 ---
 
-## 📂 Project Folder Structure
+# 📂 Project Folder Structure
 
 The repository is organized into the following main directories:
 
@@ -565,7 +675,7 @@ EduLearnn/
 └── README.md
 ```
 
-**Note:** The structure above shows the main repository directories and representative files. The `...` entries indicate additional application files.
+**Note:** This is a representative structure of the main repository directories. Additional PHP pages and supporting files are present in the project.
 
 ### Folder Description
 
@@ -573,9 +683,12 @@ EduLearnn/
 |---|---|
 | `admin/` | Administrator dashboard and management modules. |
 | `api/` | Backend API endpoints. |
-| `assets/` | CSS, JavaScript, icons, and uploaded resources. |
-| `auth/` | Student and admin authentication pages. |
-| `config/` | Database connection and common configuration. |
+| `assets/` | CSS, JavaScript, and uploaded resources. |
+| `assets/css/` | Stylesheets. |
+| `assets/js/` | JavaScript functionality. |
+| `assets/uploads/` | Uploaded files and avatars. |
+| `auth/` | Student and administrator authentication. |
+| `config/` | Database connection and configuration. |
 | `database/` | Database-related project files. |
 | `includes/` | Shared components and session validation. |
 | `student/` | Student dashboard and learning modules. |
@@ -584,63 +697,63 @@ EduLearnn/
 
 ---
 
-## 🔄 Application Workflow
+# 🔄 Application Workflow
 
-### Student Workflow
+## Student Workflow
 
 ```text
-       Open EduLearn
-             |
-             |
-       Student Portal
-             |
-       ---------------
-       |             |
-    Register       Login
-       |             |
-       |       Authentication
-       |             |
-       ---------------
-             |
-       Student Dashboard
-             |
-    -------------------------
-    |      |       |        |
- Courses Quizzes Assignments Lectures
-    |      |       |        |
-    -------------------------
-             |
-      Learning Activities
-             |
-      Progress Tracking
-             |
-       Academic Reports
+             Open EduLearn
+                   |
+                   |
+             Student Portal
+                   |
+             -------------
+             |           |
+          Register     Login
+             |           |
+             |     Authentication
+             |           |
+             -------------
+                   |
+           Student Dashboard
+                   |
+       ---------------------------
+       |       |       |         |
+     Courses Quizzes Assignments Lectures
+       |       |       |         |
+       ---------------------------
+                   |
+           Learning Activities
+                   |
+            Progress Tracking
+                   |
+             Academic Reports
 ```
 
-### Admin Workflow
+## Admin Workflow
 
 ```text
-        Open EduLearn
-              |
-          Admin Login
-              |
-       Authentication
-              |
-        Admin Dashboard
-              |
-     -----------------------
-     |        |            |
-  Students  Courses    Academic
-  Management Management Resources
-     |        |            |
-     -----------------------
-              |
-       Platform Management
+              Open EduLearn
+                    |
+                Admin Login
+                    |
+              Authentication
+                    |
+              Admin Dashboard
+                    |
+         -------------------------
+         |           |           |
+      Students     Courses    Academic
+      Management  Management  Resources
+         |           |           |
+         -------------------------
+                    |
+            Platform Management
 ```
 
 ---
 
-## 🗄️ Database Management
+# 🗄️ Database Management
 
 EduLearn uses **MySQL** as its relational database management system.
 
@@ -652,7 +765,7 @@ config/db.php
 
 ### Database Configuration
 
-The project currently uses the following local development configuration:
+The current local development configuration is:
 
 | Configuration | Value |
 |---|---|
@@ -661,10 +774,12 @@ The project currently uses the following local development configuration:
 | Database Name | edulearn |
 | Database Username | root |
 | Database Password | Empty by default |
+| Character Set | utf8mb4 |
+| Time Zone | Asia/Kolkata |
 
-### Database Connection
+### Database Connectivity
 
-The application uses PHP PDO to connect to MySQL.
+The project uses PHP PDO for database connectivity.
 
 Example:
 
@@ -681,71 +796,81 @@ $pdo = new PDO(
 );
 ```
 
-### Main Data Entities
+### Database Responsibilities
 
-The application references the following database entities:
+The database supports the application's academic operations, including:
 
-| Entity | Purpose |
-|---|---|
-| Students | Stores student account information. |
-| Admins | Stores administrator account information. |
-| Courses | Stores course information. |
-| Enrollments | Stores student course enrollment details. |
-| Assignments | Stores assignment information. |
-| Assignment Submissions | Stores student assignment submissions. |
-| Quizzes | Stores quiz information. |
-| Live Lectures | Stores live lecture information. |
-| Recorded Lectures | Stores recorded lecture information. |
-| Materials | Stores educational resource information. |
+- Student records.
+- Administrator accounts.
+- Course information.
+- Course enrollments.
+- Assignments.
+- Assignment submissions.
+- Quiz information.
+- Quiz questions and results.
+- Lecture information.
+- Attendance records.
+- Notifications.
+- Student notification status.
+- Academic performance information.
 
-Additional database entities may be used by other modules.
+**Important:** Import the database SQL file included in the repository's `database/` directory before running the application.
 
 ---
 
-## ⚙️ Installation and Setup
+# ⚙️ Installation and Setup
 
-Follow these steps to run EduLearn on your local computer.
+Follow these steps to install and run EduLearn locally.
 
-### Prerequisites
+## Step 1: Install Required Software
 
-Before installing the project, make sure you have:
+Install the following tools:
 
-- Windows, Linux, or macOS.
-- XAMPP or another PHP/MySQL development environment.
-- PHP with PDO MySQL extension enabled.
-- MySQL or MariaDB.
-- Apache Web Server.
-- Web browser.
-- Git (optional).
+- XAMPP
+- Visual Studio Code
+- Web Browser
+- Git (optional)
 
-### Step 1: Clone the Repository
+XAMPP provides Apache, PHP, MySQL, and phpMyAdmin.
 
-Open your terminal or command prompt.
+## Step 2: Clone the Repository
 
-Execute:
+Open your terminal and execute:
 
 ```bash
 git clone https://github.com/hardikshrimali1510-collab/EduLearnn.git
 ```
 
-### Step 2: Open the Project
+Navigate to the project directory:
 
-Move the cloned project into the XAMPP `htdocs` directory.
+```bash
+cd EduLearnn
+```
+
+Alternatively, download the repository as a ZIP file from GitHub.
+
+## Step 3: Move the Project to htdocs
+
+Copy the project folder into your XAMPP installation directory.
 
 Example:
 
 ```text
-C:/xampp/htdocs/EduLearnn
+C:/xampp/htdocs/EduLearnn/
 ```
 
-### Step 3: Start Apache and MySQL
+## Step 4: Start XAMPP Services
 
-1. Open the XAMPP Control Panel.
-2. Start Apache.
-3. Start MySQL.
-4. Make sure both services are running.
+Open XAMPP Control Panel.
 
-### Step 4: Create the Database
+Start:
+
+- Apache
+- MySQL
+
+Make sure both services are running.
+
+## Step 5: Configure MySQL
 
 Open phpMyAdmin:
 
@@ -756,16 +881,12 @@ http://localhost/phpmyadmin
 Create a database named:
 
 ```sql
-CREATE DATABASE edulearn
-CHARACTER SET utf8mb4
-COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE edulearn;
 ```
 
-If a complete SQL schema/export is included in the repository's `database/` directory, import it into the newly created database.
+Select the `edulearn` database and import the SQL file from the project's `database/` directory.
 
-The application requires its tables and relationships to be created before it can run correctly. If no schema export is available, the database schema must be obtained or created separately.
-
-### Step 5: Configure the Database
+## Step 6: Configure Database Connection
 
 Open:
 
@@ -773,9 +894,7 @@ Open:
 config/db.php
 ```
 
-Update the configuration according to your local MySQL settings.
-
-Example:
+Configure the database credentials according to your MySQL setup.
 
 ```php
 define('DB_HOST', '127.0.0.1');
@@ -783,59 +902,44 @@ define('DB_PORT', '3307');
 define('DB_USER', 'root');
 define('DB_PASS', '');
 define('DB_NAME', 'edulearn');
-
-define('BASE_URL', 'http://localhost/EduLearnn');
+define('BASE_URL', 'http://localhost/edulearn');
 ```
 
-**Important:** The repository's current configuration uses port `3307` and a lowercase `edulearn` URL. Change these values if your local environment uses different settings.
+**Important:** If your project folder is named `EduLearnn`, update `BASE_URL` to match the actual folder name. Also use your actual MySQL port.
 
-For example, if MySQL runs on port `3306`, update `DB_PORT` accordingly.
+## Step 7: Run the Application
 
-### Step 6: Configure Upload Permissions
-
-Make sure the application can write files to:
-
-```text
-assets/uploads/
-```
-
-This directory is used for uploaded resources and profile avatars.
-
-### Step 7: Run the Application
-
-Open your browser and navigate to:
+Open your browser and visit:
 
 ```text
 http://localhost/EduLearnn/
 ```
 
-The EduLearn landing page should appear.
+The EduLearn landing page should now appear.
 
-### Step 8: Access the Portals
+## Step 8: Access Student Portal
 
-**Student Portal**
+Navigate to:
 
 ```text
 http://localhost/EduLearnn/auth/student-login.php
 ```
 
-**Student Registration**
+New students can register through:
 
 ```text
 http://localhost/EduLearnn/auth/student-register.php
 ```
 
-**Admin Portal**
+## Step 9: Access Admin Portal
 
-```text
-http://localhost/EduLearnn/auth/admin-login.php
-```
+Use the administrator login page provided in the `auth/` directory.
 
-After successful authentication, users are redirected to their respective dashboards.
+Administrator credentials must be configured in the database or through the application's existing admin setup.
 
 ---
 
-## 🔧 Configuration
+# 🔧 Configuration
 
 The main configuration file is:
 
@@ -843,332 +947,287 @@ The main configuration file is:
 config/db.php
 ```
 
-It contains:
+It manages:
 
 - Database host.
 - Database port.
 - Database username.
 - Database password.
 - Database name.
-- Application base URL.
-- Upload directory path.
-- PDO connection settings.
+- Base application URL.
+- File upload directory.
+- Database connection.
+- Time zone.
 - Common helper functions.
+- CSRF token generation and verification.
 
-### Common Helper Functions
+### Application Time Zone
 
-The configuration file also defines reusable functions:
+The application uses:
 
-| Function | Purpose |
-|---|---|
-| `sanitize()` | Sanitizes display input. |
-| `redirect()` | Redirects users to another page. |
-| `isLoggedIn()` | Checks student login status. |
-| `isAdminLoggedIn()` | Checks admin login status. |
-| `formatDate()` | Formats dates. |
-| `formatDateTime()` | Formats date and time. |
-| `getGradeColor()` | Returns a color based on grade. |
-| `formatFileSize()` | Formats file sizes. |
-| `getAvatarUrl()` | Returns a student avatar URL. |
+```php
+date_default_timezone_set('Asia/Kolkata');
+```
+
+This ensures that application date and time operations use Indian Standard Time.
+
+### Upload Configuration
+
+The upload directory is configured as:
+
+```php
+define('UPLOAD_PATH', __DIR__ . '/../assets/uploads/');
+```
+
+Uploaded resources and avatars are stored within the project's upload directory.
 
 ---
 
-## 🔐 Security Features
+# 🔐 Security Features
 
-EduLearn includes several authentication and data-handling security mechanisms.
+EduLearn includes several security-related mechanisms.
 
-### 1. Password Hashing
+### 1. Session-Based Authentication
 
-Passwords are stored using PHP's password hashing functionality:
+The application uses PHP sessions to maintain authenticated user information.
 
-```php
-password_hash($password, PASSWORD_DEFAULT);
-```
+### 2. Separate User Sessions
 
-### 2. Password Verification
-
-The authentication system verifies passwords using:
+Separate session identifiers are used for students and administrators.
 
 ```php
-password_verify($password, $storedPassword);
+isLoggedIn();
+isAdminLoggedIn();
 ```
 
-### 3. Prepared SQL Statements
+### 3. PDO Prepared Statements
 
-PDO prepared statements are used for database operations to reduce SQL injection risks.
+PDO is configured to disable emulated prepared statements.
 
-Example:
+This supports safer database queries.
+
+### 4. Input Sanitization
+
+The application provides a sanitization helper:
 
 ```php
-$stmt = $pdo->prepare(
-    "SELECT * FROM students WHERE email = ?"
-);
-
-$stmt->execute([$email]);
+function sanitize($data) {
+    return htmlspecialchars(strip_tags(trim($data)));
+}
 ```
 
-### 4. Session Management
+### 5. CSRF Protection
 
-The application uses PHP sessions to manage authenticated users.
-
-### 5. Session Regeneration
-
-Session IDs are regenerated after successful authentication to reduce session fixation risks.
+The application provides CSRF token generation and verification functions.
 
 ```php
-session_regenerate_id(true);
+getCsrfToken();
+verifyCsrfToken($token);
 ```
 
-### 6. Role Separation
+### 6. Database Error Handling
 
-Student and administrator authentication sessions are maintained separately.
-
-### 7. Input Validation
-
-The registration process validates user information, including email format and password confirmation.
+PDO exceptions are enabled to handle database errors.
 
 ### Security Recommendations
 
 For production deployment:
 
 - Use HTTPS.
-- Never expose database credentials publicly.
-- Store secrets in environment variables.
-- Use a strong database password.
-- Disable public PHP error display.
+- Store passwords using secure password hashing.
+- Never expose database credentials.
+- Disable public error display.
 - Validate uploaded file types and sizes.
-- Implement CSRF protection for state-changing forms.
-- Apply authorization checks to every protected endpoint.
-- Review legacy password handling before production deployment.
+- Restrict uploaded file execution.
+- Use secure session cookie settings.
+- Protect administrator routes.
+- Use a dedicated database user instead of the root account.
+- Keep PHP and dependencies updated.
 
 ---
 
-## 🎨 User Interface and Design
+# 🎨 User Interface and Design
 
-EduLearn uses a modern dashboard-oriented interface.
+EduLearn provides a modern interface focused on accessibility and usability.
 
-### Design Characteristics
+### Design Elements
 
-- Modern educational platform design.
-- Glassmorphism-inspired cards.
-- Gradient accent colors.
-- Responsive Bootstrap layouts.
-- Dashboard statistics.
-- Visual course progress bars.
-- Icon-based navigation.
-- Separate student and admin portals.
-- Interactive interface components.
-
-### Visual Styling
-
-The interface uses a combination of:
-
-- Blue accent colors.
-- Purple gradient accents.
-- Glass-style cards.
-- Rounded components.
-- Responsive grids.
+- Modern landing page.
+- Responsive navigation bar.
+- Feature-based sections.
+- Dashboard layouts.
+- Glass-style UI components.
+- Gradient-based visual elements.
+- Bootstrap components.
 - Bootstrap Icons.
+- Light and dark theme support.
+- Responsive layouts.
+- Interactive JavaScript elements.
 
-### Responsive Design
+### Main Landing Page Sections
 
-The application uses Bootstrap's grid system to support different screen sizes.
+The landing page includes:
 
-The interface is designed to adapt to:
+1. Navigation Bar
+2. Hero Section
+3. Platform Features
+4. About EduLearn
+5. Mission and Vision
+6. Why Choose EduLearn
+7. How It Works
+8. Platform Statistics
+9. Footer
 
-- Desktop computers.
-- Laptops.
-- Tablets.
-- Mobile devices.
+The landing page provides direct navigation to student registration and login.
 
 ---
 
-## 🔌 API Information
+# 🔌 API Information
 
-EduLearn contains a PHP API endpoint for quiz-related functionality.
+EduLearn includes an API directory:
 
-### Quiz API
+```text
+api/
+```
 
-File:
+The repository includes:
 
 ```text
 api/quiz.php
 ```
 
-The endpoint:
+This endpoint is associated with quiz-related application functionality.
 
-- Starts or uses a PHP session.
-- Sets the JSON response content type.
-- Checks student authentication.
-- Accepts JSON request data.
-- Supports the `get_quiz` action.
-- Retrieves an active quiz using its ID.
-- Returns JSON responses.
-
-### Example Request
-
-```javascript
-fetch("api/quiz.php", {
-    method: "POST",
-    headers: {
-        "Content-Type": "application/json"
-    },
-    body: JSON.stringify({
-        action: "get_quiz",
-        id: 1
-    })
-})
-.then(response => response.json())
-.then(data => {
-    console.log(data);
-});
-```
-
-### Example Response
-
-Successful response:
-
-```json
-{
-    "success": true,
-    "data": {
-        "id": 1
-    }
-}
-```
-
-The actual response contains the quiz record returned by the database.
-
-Unauthorized response:
-
-```json
-{
-    "success": false,
-    "message": "Unauthorized"
-}
-```
-
-Invalid action response:
-
-```json
-{
-    "success": false,
-    "message": "Invalid action"
-}
-```
+API operations should be tested according to the endpoint's implementation and expected request parameters.
 
 ---
 
-## 🔮 Future Enhancements
+# 🧪 Testing
 
-The following improvements could be considered for future versions of EduLearn:
+The application should be tested across its major modules.
 
-### 1. Advanced Learning Experience
+### Student Module Testing
 
-- Personalized course recommendations.
-- AI-powered learning assistance.
-- Interactive learning modules.
-- Learning-path customization.
+- Student registration.
+- Student login.
+- Dashboard loading.
+- Course browsing.
+- Course enrollment.
+- Lecture access.
+- Recorded lecture access.
+- Study material access.
+- Assignment submission.
+- Quiz participation.
+- Quiz result calculation.
+- Attendance information.
+- Notification management.
+- Profile updates.
 
-### 2. Improved Communication
+### Admin Module Testing
 
-- Real-time student-teacher messaging.
-- Discussion forums.
-- Email notifications.
-- Automated assignment reminders.
+- Administrator login.
+- Admin dashboard.
+- Student management.
+- Course management.
+- Study material uploads.
+- Quiz creation.
+- Lecture management.
+- Academic activity management.
 
-### 3. Advanced Assessment
+### Database Testing
 
-- More question types.
-- Automated examination scheduling.
-- Advanced quiz analytics.
-- Downloadable result reports.
-
-### 4. Advanced Analytics
-
-- Student performance dashboards.
-- Course completion analytics.
-- Attendance analytics.
-- Administrative reports.
-
-### 5. User Experience Improvements
-
-- Progressive Web App support.
-- Improved mobile experience.
-- Accessibility enhancements.
-- Multi-language support.
-
-### 6. Platform Improvements
-
-- Cloud-based file storage.
-- Automated backups.
-- Advanced role-based permissions.
-- Improved deployment and monitoring.
+- Database connection.
+- Data insertion.
+- Data retrieval.
+- Data updates.
+- Data deletion.
+- Session validation.
+- File upload handling.
 
 ---
 
-## 🐛 Troubleshooting
+# 🛠️ Troubleshooting
 
 ### 1. Database Connection Error
 
-**Problem:** The application cannot connect to MySQL.
+**Possible causes:**
 
-**Possible Solutions:**
+- MySQL is not running.
+- Incorrect database name.
+- Incorrect username or password.
+- Incorrect MySQL port.
 
-- Check whether MySQL is running.
-- Verify the database name.
-- Check the database username and password.
-- Verify the configured database port.
-- Ensure the PDO MySQL extension is enabled.
+**Solution:**
 
-### 2. Page Not Found (404)
+Verify the settings in:
 
-**Problem:** The application URL returns a 404 error.
+```text
+config/db.php
+```
 
-**Possible Solutions:**
+### 2. Page Not Found
 
-- Check whether Apache is running.
-- Ensure the project is inside `htdocs`.
-- Verify the project folder name.
-- Check the `BASE_URL` configuration.
+**Possible causes:**
 
-### 3. Login Not Working
+- Incorrect project folder name.
+- Incorrect BASE_URL.
+- Apache is not running.
 
-**Problem:** Student or admin login fails.
+**Solution:**
 
-**Possible Solutions:**
+Verify the project location inside `htdocs` and check the application URL.
 
-- Verify the email address.
-- Check the password.
-- Confirm the account exists in the database.
-- Ensure the account is active.
-- Verify the database connection.
+### 3. Uploaded Files Not Displaying
 
-### 4. File Upload Not Working
+**Possible causes:**
 
-**Problem:** Uploaded files are not being saved.
+- Incorrect upload directory.
+- Missing files.
+- Incorrect folder permissions.
 
-**Possible Solutions:**
+**Solution:**
 
-- Check upload directory permissions.
-- Verify PHP upload configuration.
-- Check file size restrictions.
-- Ensure the upload directory exists.
+Check:
 
-### 5. CSS or JavaScript Not Loading
+```text
+assets/uploads/
+```
 
-**Problem:** The interface appears without proper styling.
+### 4. Login Problems
 
-**Possible Solutions:**
+**Possible causes:**
 
-- Verify asset paths.
-- Check the browser console.
-- Ensure internet connectivity for CDN libraries.
-- Confirm that the CSS and JavaScript files exist.
+- Incorrect credentials.
+- Account not registered.
+- Database records missing.
+- Session issues.
+
+**Solution:**
+
+Verify the account information and database configuration.
 
 ---
 
-## 🤝 Contributing
+# 🔮 Future Enhancements
+
+The following improvements can further enhance EduLearn:
+
+- Mobile application integration.
+- AI-powered personalized learning recommendations.
+- Advanced analytics dashboard.
+- Online video conferencing integration.
+- Automated email notifications.
+- Certificate generation.
+- Advanced course recommendation system.
+- Multi-language support.
+- Advanced reporting and downloadable reports.
+- Learning progress analytics.
+- Enhanced communication between students and faculty.
+- Improved security and production deployment support.
+
+---
+
+# 🤝 Contributing
 
 Contributions and suggestions are welcome.
 
@@ -1176,54 +1235,54 @@ To contribute:
 
 1. Fork the repository.
 2. Create a new branch.
-3. Make your changes.
-4. Test your changes.
-5. Commit your modifications.
-6. Push the branch.
-7. Create a Pull Request.
-
-Example:
 
 ```bash
-git checkout -b feature/new-feature
-
-git add .
-
-git commit -m "Add new feature"
-
-git push origin feature/new-feature
+git checkout -b feature/your-feature-name
 ```
+
+3. Make your changes.
+4. Commit your changes.
+
+```bash
+git commit -m "Add new feature"
+```
+
+5. Push the branch.
+
+```bash
+git push origin feature/your-feature-name
+```
+
+6. Create a Pull Request.
 
 ---
 
-## 👨‍💻 Author
+# 👨‍💻 Author
 
 **Hardik Shrimali**
 
 Project: EduLearn – Student Learning Management System
 
-GitHub: [@hardikshrimali1510-collab](https://github.com/hardikshrimali1510-collab)
+GitHub Profile:
 
-Repository: [EduLearnn](https://github.com/hardikshrimali1510-collab/EduLearnn)
+https://github.com/hardikshrimali1510-collab
 
----
+Project Repository:
 
-## 📜 License
-
-This project is developed as an educational software project.
-
-A formal open-source license has not been specified in this repository. Please contact the project author for permission before redistributing or using the project commercially.
+https://github.com/hardikshrimali1510-collab/EduLearnn
 
 ---
 
-## ⭐ Support
+# 📜 License
 
-If you find this project useful, consider giving the repository a star on GitHub.
+This project is developed for educational and learning purposes.
 
-Your feedback and suggestions are always appreciated!
+A specific open-source license should be added to the repository if permission for redistribution and reuse is intended.
+
+---
 
 <p align="center">
-  <strong>EduLearn – Learn Without Limits 🎓</strong>
+  <strong>🎓 EduLearn – Learn Without Limits</strong>
   <br>
-  Making Digital Learning Simpler, Smarter, and More Accessible.
+  Making Digital Learning Smarter, Simpler, and More Accessible.
 </p>
