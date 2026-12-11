@@ -3,13 +3,34 @@
  * Supports Light & Dark Mode with persistence in localStorage and server session/DB
  */
 
-// 1. Anti-Flicker: Apply theme immediately before rendering finishes
+// 1. Anti-Flicker & Page Refresh Redirect
 (function() {
   try {
     const savedTheme = localStorage.getItem('edulearn_theme') || 'light';
     document.documentElement.setAttribute('data-theme', savedTheme);
   } catch (e) {
     console.warn('EduLearn Theme: LocalStorage not accessible', e);
+  }
+
+  // Redirect to role dashboard on actual browser Refresh (reload), without logging out or interrupting normal navigation
+  try {
+    const navEntries = performance.getEntriesByType ? performance.getEntriesByType('navigation') : [];
+    const isReload = (navEntries.length > 0 && navEntries[0].type === 'reload') ||
+                     (performance.navigation && performance.navigation.type === 1);
+
+    if (isReload) {
+      const path = window.location.pathname.toLowerCase();
+      if (path.includes('/student/') && !path.endsWith('/student/dashboard.php')) {
+        window.location.replace('dashboard.php');
+        return;
+      }
+      if (path.includes('/admin/') && !path.endsWith('/admin/dashboard.php')) {
+        window.location.replace('dashboard.php');
+        return;
+      }
+    }
+  } catch (e) {
+    console.warn('EduLearn Navigation Check:', e);
   }
 })();
 

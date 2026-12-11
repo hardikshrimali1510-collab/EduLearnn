@@ -1,4 +1,20 @@
-<?php $currentPage = basename($_SERVER['PHP_SELF']); ?>
+<?php
+$currentPage = basename($_SERVER['PHP_SELF']);
+$hasActualLiveLecture = false;
+if (isset($pdo) && isset($_SESSION['student_id'])) {
+    try {
+        $stmtSidebarLive = $pdo->prepare('
+            SELECT COUNT(*) FROM live_lectures l
+            JOIN enrollments e ON l.course_id = e.course_id
+            WHERE e.student_id = ? AND e.status = "enrolled" AND l.status = "live"
+        ');
+        $stmtSidebarLive->execute([(int)$_SESSION['student_id']]);
+        $hasActualLiveLecture = ((int)$stmtSidebarLive->fetchColumn() > 0);
+    } catch (PDOException $e) {
+        $hasActualLiveLecture = false;
+    }
+}
+?>
 <nav class="sidebar" id="sidebar">
   <div class="sidebar-brand">
     <i class="bi bi-mortarboard-fill"></i>
@@ -23,7 +39,9 @@
     <li class="<?= $currentPage == 'live-lectures.php' ? 'active' : '' ?>">
       <a href="<?= BASE_URL ?>/student/live-lectures.php">
         <i class="bi bi-broadcast text-danger"></i> Live Lectures 
-        <span class="badge bg-danger ms-auto" style="font-size:9px;">LIVE</span>
+        <?php if ($hasActualLiveLecture): ?>
+          <span class="badge bg-danger ms-auto" style="font-size:9px;">LIVE</span>
+        <?php endif; ?>
       </a>
     </li>
     <li class="<?= $currentPage == 'recorded-lectures.php' ? 'active' : '' ?>">
@@ -43,14 +61,6 @@
     </li>
     <li class="<?= $currentPage == 'results.php' ? 'active' : '' ?>">
       <a href="<?= BASE_URL ?>/student/results.php"><i class="bi bi-trophy-fill"></i> Results</a>
-    </li>
-    <li class="<?= $currentPage == 'notifications.php' ? 'active' : '' ?>">
-      <a href="<?= BASE_URL ?>/student/notifications.php">
-        <i class="bi bi-bell-fill"></i> Notifications
-        <?php if ($unreadCount > 0): ?>
-          <span class="badge bg-danger ms-auto"><?= $unreadCount ?></span>
-        <?php endif; ?>
-      </a>
     </li>
     <li class="<?= $currentPage == 'profile.php' ? 'active' : '' ?>">
       <a href="<?= BASE_URL ?>/student/profile.php"><i class="bi bi-person-fill"></i> My Profile</a>

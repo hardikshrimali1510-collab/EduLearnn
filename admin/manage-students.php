@@ -16,7 +16,16 @@ if (isset($_GET['delete']) && isset($_GET['sid'])) {
 }
 
 $search = isset($_GET['search']) ? '%' . $_GET['search'] . '%' : '%';
-$stmt = $pdo->prepare('SELECT s.*, (SELECT COUNT(*) FROM enrollments WHERE student_id = s.id) as enrolled_count FROM students s WHERE s.name LIKE ? OR s.email LIKE ? OR s.student_id LIKE ? ORDER BY s.created_at DESC');
+$stmt = $pdo->prepare('
+    SELECT s.*,
+      (SELECT COUNT(DISTINCT e.course_id)
+       FROM enrollments e
+       JOIN courses c ON e.course_id = c.id
+       WHERE e.student_id = s.id AND e.status = "enrolled" AND c.status = "active") as enrolled_count
+    FROM students s
+    WHERE s.name LIKE ? OR s.email LIKE ? OR s.student_id LIKE ?
+    ORDER BY s.created_at DESC
+');
 $stmt->execute([$search, $search, $search]);
 $students = $stmt->fetchAll();
 ?>

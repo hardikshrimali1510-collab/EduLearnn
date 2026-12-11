@@ -69,21 +69,50 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_profile'])) {
     <?php if ($successMsg): ?><div class="alert-glass success mb-4"><i class="bi bi-check-circle-fill"></i> <?= $successMsg ?></div><?php endif; ?>
     <?php if ($errorMsg): ?><div class="alert-glass error mb-4"><i class="bi bi-exclamation-triangle-fill"></i> <?= $errorMsg ?></div><?php endif; ?>
 
-    <div class="row g-4">
-      <div class="col-lg-4">
-        <div class="glass-card text-center p-4">
-          <img src="<?= getAvatarUrl($currentStudent['avatar'] ?? null) ?>" 
-               onerror="this.src='https://ui-avatars.com/api/?name=<?= urlencode($currentStudent['name']) ?>&background=4fc3f7&color=fff'" 
-               class="rounded-circle border border-2 border-info mb-3" style="width:120px;height:120px;object-fit:cover;">
+    <div class="row g-4 align-items-stretch">
+      <div class="col-lg-6">
+        <div class="glass-card p-4 h-100 d-flex flex-column justify-content-between text-center">
+          <div class="pt-2">
+            <img src="<?= getAvatarUrl($currentStudent['avatar'] ?? null) ?>" 
+                 onerror="this.src='https://ui-avatars.com/api/?name=<?= urlencode($currentStudent['name']) ?>&background=4fc3f7&color=fff'" 
+                 class="rounded-circle border border-2 border-info mb-3" style="width:120px;height:120px;object-fit:cover;">
 
-          <h5 class="fw-bold mb-1"><?= sanitize($currentStudent['name']) ?></h5>
-          <span class="badge badge-glass badge-blue mb-3"><?= $currentStudent['student_id'] ?></span>
-          <p class="text-secondary small mb-0"><i class="bi bi-envelope me-1"></i><?= sanitize($currentStudent['email']) ?></p>
+            <h5 class="fw-bold mb-1"><?= sanitize($currentStudent['name']) ?></h5>
+            <span class="badge badge-glass badge-blue mb-3"><?= sanitize($currentStudent['student_id']) ?></span>
+            <p class="text-secondary small mb-0"><i class="bi bi-envelope me-1"></i><?= sanitize($currentStudent['email']) ?></p>
+          </div>
+
+          <div class="row g-2 text-start mt-4 pt-3 border-top border-secondary border-opacity-25">
+            <div class="col-6">
+              <div class="p-2 rounded-glass" style="background: rgba(99,102,241,0.06); border: 1px solid rgba(99,102,241,0.15);">
+                <small class="text-secondary d-block" style="font-size:11px;">Phone</small>
+                <span class="fw-semibold small"><?= sanitize($currentStudent['phone'] ?: 'Not set') ?></span>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="p-2 rounded-glass" style="background: rgba(99,102,241,0.06); border: 1px solid rgba(99,102,241,0.15);">
+                <small class="text-secondary d-block" style="font-size:11px;">Gender</small>
+                <span class="fw-semibold small"><?= sanitize($currentStudent['gender'] ?: 'Not set') ?></span>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="p-2 rounded-glass" style="background: rgba(99,102,241,0.06); border: 1px solid rgba(99,102,241,0.15);">
+                <small class="text-secondary d-block" style="font-size:11px;">Member Since</small>
+                <span class="fw-semibold small"><?= formatDate($currentStudent['created_at']) ?></span>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="p-2 rounded-glass" style="background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.2);">
+                <small class="text-secondary d-block" style="font-size:11px;">Account Status</small>
+                <span class="fw-semibold small text-success"><?= ucfirst(sanitize($currentStudent['status'])) ?></span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div class="col-lg-8">
-        <div class="glass-card">
+      <div class="col-lg-6">
+        <div class="glass-card p-4 h-100 d-flex flex-column justify-content-between">
           <h5 class="section-title mb-4"><i class="bi bi-person-gear text-accent"></i> Edit Personal Details</h5>
           <form method="POST" action="" enctype="multipart/form-data">
             <div class="row g-3 mb-3">

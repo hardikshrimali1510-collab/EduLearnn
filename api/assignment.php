@@ -40,13 +40,14 @@ if (!$hasFile && empty($textAnswer) && (!$prevSub || empty($prevSub['file_name']
     exit();
 }
 
-// Verify student enrollment in the course of this assignment
-$stmtChk = $pdo->prepare('SELECT a.*, c.title as course_title, c.course_code 
+// Verify student enrollment in the course of this assignment and fetch effective per-student deadline
+$stmtChk = $pdo->prepare('SELECT a.*, COALESCE(sad.due_date, a.due_date) AS effective_due_date, c.title as course_title, c.course_code 
                           FROM assignments a 
                           JOIN courses c ON a.course_id = c.id
                           JOIN enrollments e ON a.course_id = e.course_id 
-                          WHERE a.id = ? AND e.student_id = ?');
-$stmtChk->execute([$assignmentId, $studentId]);
+                          LEFT JOIN student_assignment_deadlines sad ON sad.assignment_id = a.id AND sad.student_id = ?
+                          WHERE a.id = ? AND e.student_id = ? AND e.status = "enrolled"');
+$stmtChk->execute([$studentId, $assignmentId, $studentId]);
 $assignData = $stmtChk->fetch();
 
 if (!$assignData) {
@@ -55,7 +56,7 @@ if (!$assignData) {
     exit();
 }
 
-$isOverdue = (strtotime($assignData['due_date']) < time());
+$isOverdue = (strtotime($assignData['effective_due_date']) < time());
 $status = $isOverdue ? 'late' : 'submitted';
 
 $storedFilename = $prevSub ? ($prevSub['stored_filename'] ?: $prevSub['file_name']) : null;

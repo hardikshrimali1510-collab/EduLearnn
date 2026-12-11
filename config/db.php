@@ -1,4 +1,6 @@
 <?php
+date_default_timezone_set('Asia/Kolkata');
+
 define('DB_HOST', '127.0.0.1');
 define('DB_PORT', '3307');
 define('DB_USER', 'root');
@@ -18,6 +20,7 @@ try {
             PDO::ATTR_EMULATE_PREPARES => false
         ]
     );
+    $pdo->exec("SET time_zone = '+05:30'");
 } catch (PDOException $e) {
     die("Database Connection Error: " . $e->getMessage());
 }
@@ -72,5 +75,113 @@ function getAvatarUrl($avatar) {
         }
     }
     return BASE_URL . '/assets/uploads/avatars/default.png';
+}
+
+function getCsrfToken() {
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
+    if (empty($_SESSION['csrf_token'])) {
+        $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+    }
+    return $_SESSION['csrf_token'];
+}
+
+function verifyCsrfToken($token) {
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
+    return !empty($token) && !empty($_SESSION['csrf_token']) && hash_equals($_SESSION['csrf_token'], (string)$token);
+}
+
+function getNotificationMeta($type) {
+    $t = strtolower(trim((string)$type));
+    $map = [
+        'announcement' => ['label' => 'Announcement',  'icon' => 'bi-megaphone-fill',      'badge' => 'badge-blue',   'iconClass' => 'text-blue bg-blue'],
+        'assignment'   => ['label' => 'Assignment',    'icon' => 'bi-clipboard-check-fill','badge' => 'badge-orange', 'iconClass' => 'text-orange bg-orange'],
+        'quiz'         => ['label' => 'Quiz',          'icon' => 'bi-patch-question-fill', 'badge' => 'badge-purple', 'iconClass' => 'text-blue bg-blue'],
+        'lecture'      => ['label' => 'Lecture',       'icon' => 'bi-broadcast',           'badge' => 'badge-green',  'iconClass' => 'text-green bg-green'],
+        'alert'        => ['label' => 'General Alert', 'icon' => 'bi-exclamation-triangle','badge' => 'badge-red',    'iconClass' => 'text-red bg-red'],
+        'success'      => ['label' => 'Success',       'icon' => 'bi-check-circle-fill',   'badge' => 'badge-green',  'iconClass' => 'text-green bg-green'],
+        'warning'      => ['label' => 'Warning',       'icon' => 'bi-exclamation-triangle','badge' => 'badge-orange', 'iconClass' => 'text-orange bg-orange'],
+        'danger'       => ['label' => 'Urgent',        'icon' => 'bi-x-circle-fill',       'badge' => 'badge-red',    'iconClass' => 'text-red bg-red'],
+        'info'         => ['label' => 'Info',          'icon' => 'bi-info-circle-fill',    'badge' => 'badge-blue',   'iconClass' => 'text-blue bg-blue'],
+    ];
+    return $map[$t] ?? $map['info'];
+}
+
+function fetchStudentNotifications(PDO $pdo, int $studentId, int $limit = 0): array {
+    $sql = '
+        SELECT n.*,
+               c.course_code,
+               c.title AS course_title,
+               CASE WHEN nr.student_id IS NOT NULL THEN 1 ELSE 0 END AS student_is_read
+        FROM notifications n
+        LEFT JOIN courses c ON n.course_id = c.id
+        LEFT JOIN notification_reads nr ON nr.notification_id = n.id AND nr.student_id = ?
+        WHERE (
+            (n.target_type = "all" AND n.student_id IS NULL)
+            OR (n.target_type = "student" AND n.student_id = ?)
+            OR (n.student_id = ?)
+            OR (n.target_type = "course" AND n.course_id IN (
+                SELECT course_id FROM enrollments WHERE student_id = ? AND status = "enrolled"
+            ))
+        )
+        AND NOT EXISTS (
+            SELECT 1 FROM notification_dismissals nd
+            WHERE nd.notification_id = n.id AND nd.student_id = ?
+        )
+        ORDER BY n.created_at DESC, n.id DESC
+    ';
+    if ($limit > 0) {
+        $sql .= ' LIMIT ' . (int)$limit;
+    }
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute([$studentId, $studentId, $studentId, $studentId, $studentId]);
+    $rows = $stmt->fetchAll();
+    foreach ($rows as &$r) {
+        $r['is_read'] = (int)$r['student_is_read'];
+    }
+    unset($r);
+    return $rows;
+}
+
+function countStudentUnreadNotifications(PDO $pdo, int $studentId): int {
+    $stmt = $pdo->prepare('
+        SELECT COUNT(*)
+        FROM notifications n
+        LEFT JOIN notification_reads nr ON nr.notification_id = n.id AND nr.student_id = ?
+        WHERE nr.student_id IS NULL
+          AND (
+            (n.target_type = "all" AND n.student_id IS NULL)
+            OR (n.target_type = "student" AND n.student_id = ?)
+            OR (n.student_id = ?)
+            OR (n.target_type = "course" AND n.course_id IN (
+                SELECT course_id FROM enrollments WHERE student_id = ? AND status = "enrolled"
+            ))
+          )
+          AND NOT EXISTS (
+            SELECT 1 FROM notification_dismissals nd
+            WHERE nd.notification_id = n.id AND nd.student_id = ?
+          )
+    ');
+    $stmt->execute([$studentId, $studentId, $studentId, $studentId, $studentId]);
+    return (int)$stmt->fetchColumn();
+}
+
+/**
+ * Persist per-student assignment deadlines once (never resets existing deadlines).
+ * Ensures every assignment deadline is at least 48 hours after student's account creation.
+ */
+function ensureStudentAssignmentDeadlines(PDO $pdo, int $studentId): void {
+    $stmt = $pdo->prepare('
+        INSERT IGNORE INTO student_assignment_deadlines (student_id, assignment_id, due_date)
+        SELECT s.id, a.id,
+               GREATEST(a.due_date, DATE_ADD(s.created_at, INTERVAL 48 HOUR))
+        FROM students s
+        CROSS JOIN assignments a
+        WHERE s.id = ?
+    ');
+    $stmt->execute([$studentId]);
 }
 ?>

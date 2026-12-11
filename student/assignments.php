@@ -18,18 +18,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_assignment']))
     if (!$hasFile && empty($textAnswer) && (!$prevSub || empty($prevSub['file_name']))) {
         $errorMsg = 'Please choose a file or enter a text answer before submitting.';
     } else {
-        $stmtChk = $pdo->prepare('SELECT a.*, c.title as course_title, e.id as enrollment_id 
+        $stmtChk = $pdo->prepare('SELECT a.*, COALESCE(sad.due_date, a.due_date) AS effective_due_date, c.title as course_title, e.id as enrollment_id 
                                   FROM assignments a 
                                   JOIN courses c ON a.course_id = c.id
                                   JOIN enrollments e ON a.course_id = e.course_id 
-                                  WHERE a.id = ? AND e.student_id = ?');
-        $stmtChk->execute([$assignmentId, $studentId]);
+                                  LEFT JOIN student_assignment_deadlines sad ON sad.assignment_id = a.id AND sad.student_id = ?
+                                  WHERE a.id = ? AND e.student_id = ? AND e.status = "enrolled"');
+        $stmtChk->execute([$studentId, $assignmentId, $studentId]);
         $assignData = $stmtChk->fetch();
 
         if (!$assignData) {
             $errorMsg = 'Invalid assignment or you are not enrolled in this course.';
         } else {
-            $isOverdue = (strtotime($assignData['due_date']) < time());
+            $isOverdue = (strtotime($assignData['effective_due_date']) < time());
             $status = $isOverdue ? 'late' : 'submitted';
 
             $storedFilename = $prevSub ? ($prevSub['stored_filename'] ?: $prevSub['file_name']) : null;
@@ -146,17 +147,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_assignment']))
     }
 }
 
-// Fetch all assignments for enrolled courses with complete submission status
-$stmt = $pdo->prepare('SELECT a.*, c.title as course_title, c.course_code,
+// Ensure any missing per-student deadlines are initialized (>= account creation + 48 hours) without resetting existing ones
+ensureStudentAssignmentDeadlines($pdo, $studentId);
+
+// Fetch all assignments for enrolled courses with complete submission status and per-student deadline
+$stmt = $pdo->prepare('SELECT a.*, COALESCE(sad.due_date, a.due_date) AS due_date, c.title as course_title, c.course_code,
   s.id as submission_id, s.submitted_at, s.marks_obtained, s.feedback, s.status as sub_status,
   s.file_name, s.original_filename, s.stored_filename, s.file_path, s.file_size, s.text_answer
   FROM assignments a 
   JOIN courses c ON a.course_id = c.id 
   JOIN enrollments e ON a.course_id = e.course_id 
+  LEFT JOIN student_assignment_deadlines sad ON sad.assignment_id = a.id AND sad.student_id = ?
   LEFT JOIN assignment_submissions s ON a.id = s.assignment_id AND s.student_id = ? 
-  WHERE e.student_id = ? 
-  ORDER BY a.due_date ASC');
-$stmt->execute([$studentId, $studentId]);
+  WHERE e.student_id = ? AND e.status = "enrolled"
+  ORDER BY COALESCE(sad.due_date, a.due_date) ASC');
+$stmt->execute([$studentId, $studentId, $studentId]);
 $assignments = $stmt->fetchAll();
 ?>
 <!DOCTYPE html>
@@ -269,7 +274,9 @@ $assignments = $stmt->fetchAll();
                   <span class="badge badge-glass badge-purple"><?= sanitize($a['course_title']) ?></span>
                   <span id="badge_status_<?= $a['id'] ?>">
                     <?php if ($a['submission_id']): ?>
-                      <?php if ($a['sub_status'] === 'late'): ?>
+                      <?php if ($a['sub_status'] === 'graded' || $a['marks_obtained'] !== null): ?>
+                        <span class="badge badge-glass badge-green"><i class="bi bi-patch-check-fill me-1"></i>Reviewed</span>
+                      <?php elseif ($a['sub_status'] === 'late'): ?>
                         <span class="badge badge-glass badge-orange"><i class="bi bi-clock-history me-1"></i>Submitted Late</span>
                       <?php else: ?>
                         <span class="badge badge-glass badge-green"><i class="bi bi-check-circle-fill me-1"></i>Submitted</span>
@@ -285,10 +292,41 @@ $assignments = $stmt->fetchAll();
                 <h6 class="fw-bold mb-2"><?= sanitize($a['title']) ?></h6>
                 <p class="text-secondary small mb-3"><?= nl2br(sanitize($a['description'])) ?></p>
 
-                <div class="d-flex flex-wrap gap-3 mb-3 small text-secondary">
+                <div class="d-flex flex-wrap gap-3 mb-2 small text-secondary">
                   <span><i class="bi bi-calendar-event me-1"></i>Due: <?= formatDateTime($a['due_date']) ?></span>
                   <span><i class="bi bi-award me-1"></i>Max Marks: <?= $a['max_marks'] ?></span>
                 </div>
+
+                <?php if (!$a['submission_id']): ?>
+                  <?php
+                    $diffSec = strtotime($a['due_date']) - time();
+                    $absSec = abs($diffSec);
+                    $d = intdiv($absSec, 86400);
+                    $h = intdiv($absSec % 86400, 3600);
+                    $m = intdiv($absSec % 3600, 60);
+                    $parts = [];
+                    if ($d > 0) $parts[] = "{$d}d";
+                    if ($h > 0 || $d > 0) $parts[] = "{$h}hr";
+                    $parts[] = max(1, $m) . "min";
+                    $initialText = $diffSec >= 0
+                      ? implode(' ', $parts) . ' remaining'
+                      : 'Overdue by ' . implode(' ', $parts);
+                  ?>
+                  <div class="mb-3">
+                    <span id="countdown_<?= $a['id'] ?>"
+                          class="badge badge-glass <?= $diffSec >= 0 ? 'badge-blue' : 'badge-red' ?> deadline-countdown"
+                          data-assignment-id="<?= $a['id'] ?>"
+                          data-due-iso="<?= date('c', strtotime($a['due_date'])) ?>"
+                          data-submitted="0">
+                      <i class="bi <?= $diffSec >= 0 ? 'bi-hourglass-split' : 'bi-exclamation-triangle-fill' ?> me-1"></i>
+                      <span class="countdown-text"><?= $initialText ?></span>
+                    </span>
+                  </div>
+                <?php else: ?>
+                  <div class="mb-3 d-none" id="countdownWrap_<?= $a['id'] ?>">
+                    <span id="countdown_<?= $a['id'] ?>" data-submitted="1"></span>
+                  </div>
+                <?php endif; ?>
 
                 <!-- Submission Details Container -->
                 <div id="subDetails_<?= $a['id'] ?>" class="<?= $a['submission_id'] ? '' : 'd-none' ?>">
@@ -671,13 +709,18 @@ async function handleAssignmentSubmit(e, id) {
 function updateCardUI(data) {
   const id = data.assignment_id;
 
-  // 1. Update status badge
+  // 1. Update status badge & stop deadline countdown
   const badgeContainer = document.getElementById('badge_status_' + id);
   if (badgeContainer) {
     const isLate = (data.status === 'late');
     badgeContainer.innerHTML = `<span class="badge badge-glass ${isLate ? 'badge-orange' : 'badge-green'}">
       <i class="bi ${isLate ? 'bi-clock-history' : 'bi-check-circle-fill'} me-1"></i>${data.status_label}
     </span>`;
+  }
+  const cdEl = document.getElementById('countdown_' + id);
+  if (cdEl) {
+    cdEl.dataset.submitted = '1';
+    cdEl.classList.add('d-none');
   }
 
   // 2. Show and update submission details

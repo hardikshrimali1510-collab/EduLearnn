@@ -2,7 +2,7 @@
 <nav class="sidebar" id="sidebar">
   <div class="sidebar-brand">
     <i class="bi bi-shield-lock-fill"></i>
-    <span>EduLearn Admin</span>
+    <span>Admin</span>
   </div>
   <div class="sidebar-user">
     <img src="<?= getAvatarUrl($currentAdmin['avatar'] ?? null) ?>" 

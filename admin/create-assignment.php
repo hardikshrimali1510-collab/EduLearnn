@@ -38,6 +38,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['create_assignment']))
 
     $stmt = $pdo->prepare('INSERT INTO assignments (course_id, title, description, due_date, max_marks) VALUES (?,?,?,?,?)');
     $stmt->execute([$courseId, $title, $desc, $dueDate, $maxMarks]);
+    $newAssignId = (int)$pdo->lastInsertId();
+
+    try {
+        $stmtDlAll = $pdo->prepare('
+            INSERT IGNORE INTO student_assignment_deadlines (student_id, assignment_id, due_date)
+            SELECT id, ?, GREATEST(?, DATE_ADD(created_at, INTERVAL 48 HOUR))
+            FROM students
+        ');
+        $stmtDlAll->execute([$newAssignId, $dueDate]);
+    } catch (PDOException $dlEx) {
+        error_log('EduLearn - New Assignment Deadline Seed Error: ' . $dlEx->getMessage());
+    }
 
     // Broadcast notification
     $stmtC = $pdo->prepare('SELECT title, course_code FROM courses WHERE id = ?');

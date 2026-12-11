@@ -9,7 +9,7 @@ $studentId = (int)$_SESSION['student_id'];
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['enroll_course_id'])) {
     $courseId = (int)$_POST['enroll_course_id'];
     try {
-        $stmt = $pdo->prepare('INSERT IGNORE INTO enrollments (student_id, course_id, progress) VALUES (?, ?, 0)');
+        $stmt = $pdo->prepare('INSERT INTO enrollments (student_id, course_id, progress, status) VALUES (?, ?, 0, "enrolled") ON DUPLICATE KEY UPDATE status = "enrolled"');
         $stmt->execute([$studentId, $courseId]);
         $successMsg = 'Successfully enrolled in course!';
     } catch (PDOException $e) {
@@ -20,7 +20,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['enroll_course_id'])) 
 // Fetch all active courses with enrollment status, progress, and lecture/material/assignment counts
 $stmt = $pdo->prepare('
     SELECT c.*,
-      (SELECT COUNT(*) FROM enrollments WHERE course_id = c.id) AS student_count,
+      (SELECT COUNT(DISTINCT e2.student_id)
+       FROM enrollments e2
+       JOIN students s2 ON e2.student_id = s2.id
+       WHERE e2.course_id = c.id AND s2.status = "active" AND e2.status = "enrolled") AS student_count,
       e.id AS enrolled_id,
       COALESCE(e.progress, 0) AS progress,
       e.enrolled_at,
@@ -32,7 +35,7 @@ $stmt = $pdo->prepare('
       (SELECT COUNT(*) FROM assignments WHERE course_id = c.id) AS assignment_count,
       (SELECT COUNT(*) FROM quizzes WHERE course_id = c.id AND status = "active") AS quiz_count
     FROM courses c
-    LEFT JOIN enrollments e ON e.course_id = c.id AND e.student_id = ?
+    LEFT JOIN enrollments e ON e.course_id = c.id AND e.student_id = ? AND e.status = "enrolled"
     WHERE c.status = "active"
     ORDER BY (e.id IS NOT NULL) DESC, c.created_at DESC
 ');
@@ -121,7 +124,7 @@ function getCourseIcon($code) {
                 <div class="d-flex flex-wrap gap-2 mb-3 small text-secondary">
                   <span><i class="bi bi-camera-video me-1 text-accent"></i><?= (int)$c['total_lectures'] ?> Lectures</span>
                   <span><i class="bi bi-file-earmark-pdf me-1 text-accent"></i><?= (int)$c['material_count'] ?> Materials</span>
-                  <span><i class="bi bi-people me-1 text-accent"></i><?= (int)$c['student_count'] ?> Students</span>
+                  <span><i class="bi bi-people me-1 text-accent"></i><?= (int)$c['student_count'] ?> <?= ((int)$c['student_count'] === 1) ? 'Student' : 'Students' ?></span>
                 </div>
 
                 <?php if ($c['enrolled_id']): ?>

@@ -81,7 +81,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <title>Student Login - EduLearn</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/style.css?v=<?= filemtime(dirname(__DIR__) . '/assets/css/style.css') ?>">
+  <link rel="stylesheet" href="../assets/css/theme.css?v=<?= filemtime(dirname(__DIR__) . '/assets/css/theme.css') ?>">
+  <script src="../assets/js/theme.js?v=<?= filemtime(dirname(__DIR__) . '/assets/js/theme.js') ?>"></script>
 </head>
 <body>
 <div class="auth-wrapper">
@@ -117,7 +119,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <label class="form-label-glass">Password</label>
         <div class="input-group">
           <span class="input-group-text"><i class="bi bi-lock"></i></span>
-          <input type="password" name="password" class="form-control form-control-glass" placeholder="••••••••" required>
+          <div class="password-input-wrap">
+            <input type="password" name="password" class="form-control form-control-glass" placeholder="••••••••" autocomplete="current-password" required>
+            <button type="button" class="password-toggle-btn" aria-label="Show password" title="Show password">
+              <i class="bi bi-eye"></i>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -125,7 +132,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <i class="bi bi-box-arrow-in-right me-2"></i> Sign In
       </button>
 
-      <div class="text-center" style="font-size:14px;color:#475569;">
+      <div class="text-center text-secondary" style="font-size:14px;">
         Don't have an account? <a href="student-register.php" class="text-accent text-decoration-none fw-bold">Register Now</a>
       </div>
 
@@ -135,6 +142,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </form>
   </div>
 </div>
-<script src="../assets/js/main.js"></script>
+<script src="../assets/js/main.js?v=<?= filemtime(dirname(__DIR__) . '/assets/js/main.js') ?>"></script>
 </body>
 </html>

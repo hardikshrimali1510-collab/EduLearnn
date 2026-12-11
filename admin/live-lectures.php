@@ -108,6 +108,97 @@ if (isset($_GET['view_att']) && (int)$_GET['view_att'] > 0) {
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <link rel="stylesheet" href="../assets/css/style.css">
   <script src="../assets/js/theme.js"></script>
+  <style>
+    .lecture-action-group {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: nowrap;
+    }
+    .btn-lecture-action {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      border: 1px solid transparent;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.18s ease, background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .btn-lecture-action:hover {
+      transform: translateY(-1px);
+    }
+    .btn-lecture-live {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+      color: #059669;
+    }
+    .btn-lecture-live:hover {
+      background: #059669;
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(5, 150, 105, 0.25);
+    }
+    .btn-lecture-end {
+      background: #fff7ed;
+      border-color: #fed7aa;
+      color: #ea580c;
+    }
+    .btn-lecture-end:hover {
+      background: #ea580c;
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(234, 88, 12, 0.25);
+    }
+    .btn-lecture-edit {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+      color: #2563eb;
+    }
+    .btn-lecture-edit:hover {
+      background: #2563eb;
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+    }
+    .btn-lecture-delete {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: #dc2626;
+    }
+    .btn-lecture-delete:hover {
+      background: #dc2626;
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(220, 38, 38, 0.25);
+    }
+    [data-theme="dark"] .btn-lecture-live {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(52, 211, 153, 0.35);
+      color: #6ee7b7;
+    }
+    [data-theme="dark"] .btn-lecture-end {
+      background: rgba(234, 88, 12, 0.16);
+      border-color: rgba(251, 146, 60, 0.35);
+      color: #fdba74;
+    }
+    [data-theme="dark"] .btn-lecture-edit {
+      background: rgba(59, 130, 246, 0.16);
+      border-color: rgba(96, 165, 250, 0.35);
+      color: #93c5fd;
+    }
+    [data-theme="dark"] .btn-lecture-delete {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(248, 113, 113, 0.35);
+      color: #fca5a5;
+    }
+    @media (max-width: 1199.98px) {
+      .lecture-action-group {
+        flex-wrap: wrap;
+        max-width: 82px;
+      }
+    }
+  </style>
 </head>
 <body>
 <div id="sidebarOverlay" class="sidebar-overlay"></div>
@@ -242,11 +333,11 @@ if (isset($_GET['view_att']) && (int)$_GET['view_att'] > 0) {
             <table class="glass-table">
               <thead>
                 <tr>
-                  <th>Topic & Subject</th>
-                  <th>Faculty & Time</th>
+                  <th>Topic &amp; Subject</th>
+                  <th>Faculty &amp; Time</th>
                   <th>Attendees</th>
                   <th>Status</th>
-                  <th>Actions</th>
+                  <th class="text-center">Actions</th>
                 </tr>
               </thead>
               <tbody>
@@ -277,88 +368,44 @@ if (isset($_GET['view_att']) && (int)$_GET['view_att'] > 0) {
                         <span class="badge badge-glass badge-purple">Completed</span>
                       <?php endif; ?>
                     </td>
-                    <td>
-                      <div class="d-flex gap-1 flex-wrap">
+                    <td class="text-center align-middle">
+                      <div class="lecture-action-group">
                         <?php if ($l['status'] != 'live'): ?>
-                          <a href="live-lectures.php?status=live&lid=<?= $l['id'] ?>" class="btn btn-sm btn-outline-danger" title="Set to Live"><i class="bi bi-play-circle"></i> Live</a>
+                          <a href="live-lectures.php?status=live&lid=<?= $l['id'] ?>"
+                             class="btn-lecture-action btn-lecture-live"
+                             data-bs-toggle="tooltip"
+                             title="Start Live Class"
+                             aria-label="Start Live Class">
+                            <i class="bi bi-play-fill"></i>
+                          </a>
                         <?php else: ?>
-                          <a href="live-lectures.php?status=completed&lid=<?= $l['id'] ?>" class="btn btn-sm btn-outline-success" title="Mark Completed"><i class="bi bi-check-circle"></i> End</a>
+                          <a href="live-lectures.php?status=completed&lid=<?= $l['id'] ?>"
+                             class="btn-lecture-action btn-lecture-end"
+                             data-bs-toggle="tooltip"
+                             title="End Live Class"
+                             aria-label="End Live Class">
+                            <i class="bi bi-stop-fill"></i>
+                          </a>
                         <?php endif; ?>
-                        <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#editModal<?= $l['id'] ?>"><i class="bi bi-pencil"></i></button>
-                        <a href="javascript:void(0)" onclick="confirmDelete('live-lectures.php?delete=1&lid=<?= $l['id'] ?>', 'Delete this live lecture schedule?')" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></a>
+                        <button type="button"
+                                class="btn-lecture-action btn-lecture-edit"
+                                data-bs-toggle="tooltip"
+                                title="Edit Lecture"
+                                aria-label="Edit Lecture"
+                                onclick="openEditLectureModal(<?= $l['id'] ?>)">
+                          <i class="bi bi-pencil-fill"></i>
+                        </button>
+                        <button type="button"
+                                class="btn-lecture-action btn-lecture-delete"
+                                data-bs-toggle="tooltip"
+                                title="Delete Lecture"
+                                aria-label="Delete Lecture"
+                                onclick="openDeleteLectureModal(<?= $l['id'] ?>, <?= htmlspecialchars(json_encode($l['topic']), ENT_QUOTES) ?>)">
+                          <i class="bi bi-trash-fill"></i>
+                        </button>
                       </div>
                     </td>
                   </tr>
-
-                  <!-- Edit Modal for Lecture -->
-                  <div class="modal fade modal-glass" id="editModal<?= $l['id'] ?>" tabindex="-1">
-                    <div class="modal-dialog">
-                      <div class="modal-content">
-                        <div class="modal-header">
-                          <h5 class="modal-title fw-bold">Edit Lecture</h5>
-                          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                        </div>
-                        <form method="POST" action="">
-                          <input type="hidden" name="lecture_id" value="<?= $l['id'] ?>">
-                          <div class="modal-body">
-                            <div class="mb-3">
-                              <label class="form-label-glass">Subject / Course</label>
-                              <select name="course_id" class="form-select form-select-glass" required>
-                                <?php foreach ($courses as $c): ?>
-                                  <option value="<?= $c['id'] ?>" <?= $l['course_id'] == $c['id'] ? 'selected' : '' ?>><?= $c['course_code'] ?> - <?= sanitize($c['title']) ?></option>
-                                <?php endforeach; ?>
-                              </select>
-                            </div>
-                            <div class="mb-3">
-                              <label class="form-label-glass">Topic</label>
-                              <input type="text" name="topic" class="form-control form-control-glass" value="<?= htmlspecialchars($l['topic']) ?>" required>
-                            </div>
-                            <div class="mb-3">
-                              <label class="form-label-glass">Faculty Name</label>
-                              <input type="text" name="faculty_name" class="form-control form-control-glass" value="<?= htmlspecialchars($l['faculty_name']) ?>" required>
-                            </div>
-                            <div class="row g-2 mb-3">
-                              <div class="col-6">
-                                <label class="form-label-glass">Date & Time</label>
-                                <input type="datetime-local" name="scheduled_at" class="form-control form-control-glass" value="<?= date('Y-m-d\TH:i', strtotime($l['scheduled_at'])) ?>" required>
-                              </div>
-                              <div class="col-6">
-                                <label class="form-label-glass">Duration (Mins)</label>
-                                <input type="number" name="duration_mins" class="form-control form-control-glass" value="<?= $l['duration_mins'] ?>">
-                              </div>
-                            </div>
-                            <div class="row g-2 mb-3">
-                              <div class="col-6">
-                                <label class="form-label-glass">Platform</label>
-                                <select name="platform" class="form-select form-select-glass">
-                                  <option value="Google Meet" <?= $l['platform'] == 'Google Meet' ? 'selected' : '' ?>>Google Meet</option>
-                                  <option value="Zoom" <?= $l['platform'] == 'Zoom' ? 'selected' : '' ?>>Zoom</option>
-                                  <option value="Microsoft Teams" <?= $l['platform'] == 'Microsoft Teams' ? 'selected' : '' ?>>Microsoft Teams</option>
-                                </select>
-                              </div>
-                              <div class="col-6">
-                                <label class="form-label-glass">Status</label>
-                                <select name="status" class="form-select form-select-glass">
-                                  <option value="upcoming" <?= $l['status'] == 'upcoming' ? 'selected' : '' ?>>Upcoming</option>
-                                  <option value="live" <?= $l['status'] == 'live' ? 'selected' : '' ?>>Live Now</option>
-                                  <option value="completed" <?= $l['status'] == 'completed' ? 'selected' : '' ?>>Completed</option>
-                                  <option value="cancelled" <?= $l['status'] == 'cancelled' ? 'selected' : '' ?>>Cancelled</option>
-                                </select>
-                              </div>
-                            </div>
-                            <div class="mb-3">
-                              <label class="form-label-glass">Meeting URL</label>
-                              <input type="url" name="meeting_link" class="form-control form-control-glass" value="<?= htmlspecialchars($l['meeting_link']) ?>" required>
-                            </div>
-                          </div>
-                          <div class="modal-footer">
-                            <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
-                            <button type="submit" name="update_live" class="btn btn-primary btn-sm">Save Changes</button>
-                          </div>
-                        </form>
-                      </div>
-                    </div>
-                  </div>
                 <?php endforeach; ?>
               </tbody>
             </table>
@@ -369,8 +416,130 @@ if (isset($_GET['view_att']) && (int)$_GET['view_att'] > 0) {
   </div>
 </div>
 
+<!-- Edit Lecture Modals (Root level outside table & .main-content) -->
+<?php foreach ($lectures as $l): ?>
+  <div class="modal fade modal-glass" id="editModal<?= $l['id'] ?>" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold"><i class="bi bi-pencil-square text-primary me-2"></i>Edit Lecture</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form method="POST" action="">
+          <input type="hidden" name="lecture_id" value="<?= $l['id'] ?>">
+          <div class="modal-body">
+            <div class="mb-3">
+              <label class="form-label-glass">Subject / Course</label>
+              <select name="course_id" class="form-select form-select-glass" required>
+                <?php foreach ($courses as $c): ?>
+                  <option value="<?= $c['id'] ?>" <?= $l['course_id'] == $c['id'] ? 'selected' : '' ?>><?= $c['course_code'] ?> - <?= sanitize($c['title']) ?></option>
+                <?php endforeach; ?>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label-glass">Topic</label>
+              <input type="text" name="topic" class="form-control form-control-glass" value="<?= htmlspecialchars($l['topic']) ?>" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label-glass">Faculty Name</label>
+              <input type="text" name="faculty_name" class="form-control form-control-glass" value="<?= htmlspecialchars($l['faculty_name']) ?>" required>
+            </div>
+            <div class="row g-2 mb-3">
+              <div class="col-6">
+                <label class="form-label-glass">Date &amp; Time</label>
+                <input type="datetime-local" name="scheduled_at" class="form-control form-control-glass" value="<?= date('Y-m-d\TH:i', strtotime($l['scheduled_at'])) ?>" required>
+              </div>
+              <div class="col-6">
+                <label class="form-label-glass">Duration (Mins)</label>
+                <input type="number" name="duration_mins" class="form-control form-control-glass" value="<?= $l['duration_mins'] ?>">
+              </div>
+            </div>
+            <div class="row g-2 mb-3">
+              <div class="col-6">
+                <label class="form-label-glass">Platform</label>
+                <select name="platform" class="form-select form-select-glass">
+                  <option value="Google Meet" <?= $l['platform'] == 'Google Meet' ? 'selected' : '' ?>>Google Meet</option>
+                  <option value="Zoom" <?= $l['platform'] == 'Zoom' ? 'selected' : '' ?>>Zoom</option>
+                  <option value="Microsoft Teams" <?= $l['platform'] == 'Microsoft Teams' ? 'selected' : '' ?>>Microsoft Teams</option>
+                </select>
+              </div>
+              <div class="col-6">
+                <label class="form-label-glass">Status</label>
+                <select name="status" class="form-select form-select-glass">
+                  <option value="upcoming" <?= $l['status'] == 'upcoming' ? 'selected' : '' ?>>Upcoming</option>
+                  <option value="live" <?= $l['status'] == 'live' ? 'selected' : '' ?>>Live Now</option>
+                  <option value="completed" <?= $l['status'] == 'completed' ? 'selected' : '' ?>>Completed</option>
+                  <option value="cancelled" <?= $l['status'] == 'cancelled' ? 'selected' : '' ?>>Cancelled</option>
+                </select>
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label-glass">Meeting URL</label>
+              <input type="url" name="meeting_link" class="form-control form-control-glass" value="<?= htmlspecialchars($l['meeting_link']) ?>" required>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn-glass btn-sm" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" name="update_live" class="btn-primary-glow btn-sm">Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+<?php endforeach; ?>
+
+<!-- Delete Lecture Confirmation Modal -->
+<div class="modal fade modal-glass" id="deleteLiveLectureModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-sm">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h6 class="modal-title fw-bold"><i class="bi bi-trash3-fill text-danger me-2"></i>Delete Live Lecture</h6>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p class="small mb-0">Are you sure you want to permanently delete "<strong id="deleteLectureTopic"></strong>"?</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-glass btn-sm" data-bs-dismiss="modal">Cancel</button>
+        <a href="#" id="confirmDeleteLectureLink" class="btn btn-danger btn-sm px-3">
+          <i class="bi bi-trash3 me-1"></i> Delete
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="../assets/js/theme.js"></script>
 <script src="../assets/js/main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  if (typeof bootstrap !== 'undefined' && bootstrap.Tooltip) {
+    document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(el => {
+      bootstrap.Tooltip.getOrCreateInstance(el);
+    });
+  }
+});
+
+function openEditLectureModal(id) {
+  const modalEl = document.getElementById('editModal' + id);
+  if (modalEl && typeof bootstrap !== 'undefined') {
+    if (modalEl.parentElement !== document.body) document.body.appendChild(modalEl);
+    bootstrap.Modal.getOrCreateInstance(modalEl).show();
+  }
+}
+
+function openDeleteLectureModal(id, topic) {
+  const topicEl = document.getElementById('deleteLectureTopic');
+  const linkEl = document.getElementById('confirmDeleteLectureLink');
+  if (topicEl) topicEl.textContent = topic || 'this lecture';
+  if (linkEl) linkEl.href = 'live-lectures.php?delete=1&lid=' + encodeURIComponent(id);
+  const modalEl = document.getElementById('deleteLiveLectureModal');
+  if (modalEl && typeof bootstrap !== 'undefined') {
+    if (modalEl.parentElement !== document.body) document.body.appendChild(modalEl);
+    bootstrap.Modal.getOrCreateInstance(modalEl).show();
+  }
+}
+</script>
 </body>
 </html>

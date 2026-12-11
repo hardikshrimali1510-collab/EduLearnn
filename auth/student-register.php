@@ -34,10 +34,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $maxId = (int)$stmt->fetchColumn() + 1;
                 $studentId = 'STU' . str_pad($maxId, 3, '0', STR_PAD_LEFT);
 
+                // Record explicit account creation timestamp and set assignment deadlines (>= +48 hours)
+                $createdAt = date('Y-m-d H:i:s');
+
                 // Use PASSWORD_DEFAULT for hashing
                 $hash = password_hash($password, PASSWORD_DEFAULT);
-                $stmt = $pdo->prepare('INSERT INTO students (student_id, name, email, phone, gender, password, status) VALUES (?, ?, ?, ?, ?, ?, "active")');
-                if ($stmt->execute([$studentId, $name, $email, $phone, $gender, $hash])) {
+                $stmt = $pdo->prepare('INSERT INTO students (student_id, name, email, phone, gender, password, status, created_at) VALUES (?, ?, ?, ?, ?, ?, "active", ?)');
+                if ($stmt->execute([$studentId, $name, $email, $phone, $gender, $hash, $createdAt])) {
+                    $newStudentDbId = (int)$pdo->lastInsertId();
+                    try {
+                        ensureStudentAssignmentDeadlines($pdo, $newStudentDbId);
+                    } catch (PDOException $dlEx) {
+                        error_log('EduLearn - Initial Deadline Seed Error: ' . $dlEx->getMessage());
+                    }
                     redirect(BASE_URL . '/auth/student-login.php?registered=1');
                 } else {
                     $error = 'Registration failed. Please try again.';

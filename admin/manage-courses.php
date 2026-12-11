@@ -31,7 +31,15 @@ if (isset($_GET['delete']) && isset($_GET['cid'])) {
     redirect(BASE_URL . '/admin/manage-courses.php');
 }
 
-$stmt = $pdo->query('SELECT c.*, (SELECT COUNT(*) FROM enrollments WHERE course_id = c.id) as enrolled_count FROM courses c ORDER BY c.created_at DESC');
+$stmt = $pdo->query('
+    SELECT c.*,
+      (SELECT COUNT(DISTINCT e2.student_id)
+       FROM enrollments e2
+       JOIN students s2 ON e2.student_id = s2.id
+       WHERE e2.course_id = c.id AND s2.status = "active" AND e2.status = "enrolled") as enrolled_count
+    FROM courses c
+    ORDER BY c.created_at DESC
+');
 $courses = $stmt->fetchAll();
 ?>
 <!DOCTYPE html>
@@ -97,7 +105,7 @@ $courses = $stmt->fetchAll();
                 <td><?= sanitize($c['instructor']) ?></td>
                 <td><?= $c['credits'] ?></td>
                 <td><?= sanitize($c['duration']) ?></td>
-                <td><span class="badge badge-glass badge-green"><?= $c['enrolled_count'] ?> Students</span></td>
+                <td><span class="badge badge-glass badge-green"><?= (int)$c['enrolled_count'] ?> <?= ((int)$c['enrolled_count'] === 1) ? 'Student' : 'Students' ?></span></td>
                 <td>
                   <a href="javascript:void(0)" onclick="confirmDelete('manage-courses.php?delete=1&cid=<?= $c['id'] ?>', 'Delete course <?= sanitize($c['title']) ?>?')" class="btn-glass btn-sm text-danger">
                     <i class="bi bi-trash"></i>

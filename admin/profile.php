@@ -64,21 +64,50 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_profile'])) {
     <?php if ($successMsg): ?><div class="alert-glass success mb-4"><i class="bi bi-check-circle-fill"></i> <?= $successMsg ?></div><?php endif; ?>
     <?php if ($errorMsg): ?><div class="alert-glass error mb-4"><i class="bi bi-exclamation-triangle-fill"></i> <?= $errorMsg ?></div><?php endif; ?>
 
-    <div class="row g-4">
-      <div class="col-lg-4">
-        <div class="glass-card text-center p-4">
-          <img src="<?= getAvatarUrl($currentAdmin['avatar'] ?? null) ?>" 
-               onerror="this.src='https://ui-avatars.com/api/?name=<?= urlencode($currentAdmin['name']) ?>&background=b388ff&color=fff'" 
-               class="rounded-circle border border-2 border-primary mb-3" style="width:120px;height:120px;object-fit:cover;">
+    <div class="row g-4 align-items-stretch">
+      <div class="col-lg-6">
+        <div class="glass-card p-4 h-100 d-flex flex-column justify-content-between text-center">
+          <div class="pt-2">
+            <img src="<?= getAvatarUrl($currentAdmin['avatar'] ?? null) ?>" 
+                 onerror="this.src='https://ui-avatars.com/api/?name=<?= urlencode($currentAdmin['name']) ?>&background=b388ff&color=fff'" 
+                 class="rounded-circle border border-2 border-primary mb-3" style="width:120px;height:120px;object-fit:cover;">
 
-          <h5 class="fw-bold mb-1"><?= sanitize($currentAdmin['name']) ?></h5>
-          <span class="badge badge-glass badge-purple mb-3">System Administrator</span>
-          <p class="text-secondary small mb-0"><i class="bi bi-envelope me-1"></i><?= sanitize($currentAdmin['email']) ?></p>
+            <h5 class="fw-bold mb-1"><?= sanitize($currentAdmin['name']) ?></h5>
+            <span class="badge badge-glass badge-purple mb-3">System Administrator</span>
+            <p class="text-secondary small mb-0"><i class="bi bi-envelope me-1"></i><?= sanitize($currentAdmin['email']) ?></p>
+          </div>
+
+          <div class="row g-2 text-start mt-4 pt-3 border-top border-secondary border-opacity-25">
+            <div class="col-6">
+              <div class="p-2 rounded-glass" style="background: rgba(99,102,241,0.06); border: 1px solid rgba(99,102,241,0.15);">
+                <small class="text-secondary d-block" style="font-size:11px;">Role</small>
+                <span class="fw-semibold small">Administrator</span>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="p-2 rounded-glass" style="background: rgba(99,102,241,0.06); border: 1px solid rgba(99,102,241,0.15);">
+                <small class="text-secondary d-block" style="font-size:11px;">Account ID</small>
+                <span class="fw-semibold small">#ADM-<?= str_pad((string)$currentAdmin['id'], 3, '0', STR_PAD_LEFT) ?></span>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="p-2 rounded-glass" style="background: rgba(99,102,241,0.06); border: 1px solid rgba(99,102,241,0.15);">
+                <small class="text-secondary d-block" style="font-size:11px;">Member Since</small>
+                <span class="fw-semibold small"><?= formatDate($currentAdmin['created_at']) ?></span>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="p-2 rounded-glass" style="background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.2);">
+                <small class="text-secondary d-block" style="font-size:11px;">Portal Status</small>
+                <span class="fw-semibold small text-success">Active</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div class="col-lg-8">
-        <div class="glass-card">
+      <div class="col-lg-6">
+        <div class="glass-card p-4 h-100 d-flex flex-column justify-content-between">
           <h5 class="section-title mb-4"><i class="bi bi-gear-fill text-accent"></i> System Account Info</h5>
           <form method="POST" action="" enctype="multipart/form-data">
             <div class="mb-3">

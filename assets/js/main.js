@@ -33,6 +33,24 @@ document.addEventListener('DOMContentLoaded', function () {
     }, 4000);
   });
 
+  // ========== PASSWORD SHOW/HIDE EYE TOGGLE ==========
+  document.querySelectorAll('.password-toggle-btn').forEach(btn => {
+    btn.addEventListener('click', function () {
+      const wrap = this.closest('.password-input-wrap') || this.parentElement;
+      const input = wrap ? wrap.querySelector('input') : null;
+      const icon = this.querySelector('i');
+      if (!input) return;
+
+      const isHidden = input.getAttribute('type') === 'password';
+      input.setAttribute('type', isHidden ? 'text' : 'password');
+      if (icon) {
+        icon.className = isHidden ? 'bi bi-eye-slash' : 'bi bi-eye';
+      }
+      this.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+      this.setAttribute('title', isHidden ? 'Hide password' : 'Show password');
+    });
+  });
+
   // ========== PASSWORD STRENGTH ==========
   const passwordInput = document.getElementById('password');
   const strengthBar = document.getElementById('passwordStrength');
@@ -92,6 +110,67 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
+  // ========== GLOBAL SEARCH CLEAR (×) BUTTON ==========
+  const searchSelector = 'input[type="search"], input[name="search"], input[id*="search" i], input[placeholder*="search" i]';
+  document.querySelectorAll(searchSelector).forEach(input => {
+    const type = (input.getAttribute('type') || 'text').toLowerCase();
+    if (['password', 'email', 'hidden', 'checkbox', 'radio', 'file', 'submit', 'button'].includes(type)) return;
+    if (input.dataset.clearAttached === '1') return;
+    input.dataset.clearAttached = '1';
+
+    const wrap = document.createElement('div');
+    wrap.className = 'search-input-wrap';
+    if (input.style.maxWidth) {
+      wrap.style.maxWidth = input.style.maxWidth;
+      input.style.maxWidth = '100%';
+    }
+    if (input.classList.contains('flex-grow-1')) {
+      wrap.classList.add('flex-grow-1');
+    }
+
+    input.parentNode.insertBefore(wrap, input);
+    wrap.appendChild(input);
+
+    const clearBtn = document.createElement('button');
+    clearBtn.type = 'button';
+    clearBtn.className = 'search-clear-btn';
+    clearBtn.setAttribute('aria-label', 'Clear search');
+    clearBtn.setAttribute('title', 'Clear search');
+    clearBtn.innerHTML = '&times;';
+    wrap.appendChild(clearBtn);
+
+    const syncClearBtn = () => {
+      clearBtn.classList.toggle('visible', input.value.length > 0);
+    };
+
+    syncClearBtn();
+    input.addEventListener('input', syncClearBtn);
+
+    clearBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      input.value = '';
+      syncClearBtn();
+
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      input.dispatchEvent(new Event('keyup', { bubbles: true }));
+
+      const form = input.closest('form');
+      if (form && (!form.method || form.method.toUpperCase() === 'GET')) {
+        const paramName = input.getAttribute('name');
+        if (paramName) {
+          const urlParams = new URLSearchParams(window.location.search);
+          if (urlParams.get(paramName)) {
+            form.submit();
+            return;
+          }
+        }
+      }
+
+      input.focus();
+    });
+  });
+
   // ========== AJAX NOTIFICATION MARK READ ==========
   document.querySelectorAll('[data-mark-read]').forEach(el => {
     el.addEventListener('click', function () {
@@ -127,3 +206,54 @@ function confirmDelete(url, message) {
     window.location.href = url;
   }
 }
+
+// ========== LIVE ASSIGNMENT DEADLINE COUNTDOWN ==========
+function formatCountdownDuration(totalSec) {
+  const abs = Math.abs(Math.floor(totalSec));
+  const d = Math.floor(abs / 86400);
+  const h = Math.floor((abs % 86400) / 3600);
+  const m = Math.floor((abs % 3600) / 60);
+  const parts = [];
+  if (d > 0) parts.push(d + 'd');
+  if (h > 0 || d > 0) parts.push(h + 'hr');
+  parts.push(Math.max(1, m) + 'min');
+  return parts.join(' ');
+}
+
+function updateAllAssignmentCountdowns() {
+  const now = Date.now();
+  document.querySelectorAll('.deadline-countdown[data-due-iso]').forEach(el => {
+    if (el.dataset.submitted === '1') return;
+    const dueMs = Date.parse(el.dataset.dueIso);
+    if (!Number.isFinite(dueMs)) return;
+
+    const diffSec = Math.floor((dueMs - now) / 1000);
+    const textEl = el.querySelector('.countdown-text');
+    const iconEl = el.querySelector('i');
+    const id = el.dataset.assignmentId;
+
+    if (diffSec >= 0) {
+      el.classList.remove('badge-red');
+      el.classList.add('badge-blue');
+      if (iconEl) iconEl.className = 'bi bi-hourglass-split me-1';
+      if (textEl) textEl.textContent = formatCountdownDuration(diffSec) + ' remaining';
+    } else {
+      el.classList.remove('badge-blue');
+      el.classList.add('badge-red');
+      if (iconEl) iconEl.className = 'bi bi-exclamation-triangle-fill me-1';
+      if (textEl) textEl.textContent = 'Overdue by ' + formatCountdownDuration(diffSec);
+
+      const badgeContainer = id ? document.getElementById('badge_status_' + id) : null;
+      if (badgeContainer && badgeContainer.textContent.trim() === 'Pending') {
+        badgeContainer.innerHTML = '<span class="badge badge-glass badge-red"><i class="bi bi-exclamation-octagon me-1"></i>Overdue</span>';
+      }
+    }
+  });
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  if (document.querySelector('.deadline-countdown[data-due-iso]')) {
+    updateAllAssignmentCountdowns();
+    setInterval(updateAllAssignmentCountdowns, 1000);
+  }
+});

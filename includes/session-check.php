@@ -30,10 +30,14 @@ try {
         $_SESSION['theme'] = $currentStudent['theme'];
     }
 
-    // Unread notifications count
-    $stmt = $pdo->prepare('SELECT COUNT(*) FROM notifications WHERE (student_id = ? OR student_id IS NULL) AND is_read = 0');
-    $stmt->execute([$_SESSION['student_id']]);
-    $unreadCount = (int)$stmt->fetchColumn();
+    // Unread notifications count (independent per-student reads + excluding dismissed notifications)
+    try {
+        $unreadCount = countStudentUnreadNotifications($pdo, (int)$_SESSION['student_id']);
+    } catch (PDOException $innerEx) {
+        $stmt = $pdo->prepare('SELECT COUNT(*) FROM notifications WHERE (student_id = ? OR student_id IS NULL) AND is_read = 0');
+        $stmt->execute([$_SESSION['student_id']]);
+        $unreadCount = (int)$stmt->fetchColumn();
+    }
 } catch (PDOException $e) {
     error_log('EduLearn - Student Session Validation Error: ' . $e->getMessage());
     $unreadCount = 0;

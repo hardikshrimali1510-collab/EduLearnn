@@ -41,8 +41,8 @@ $stmtLiveAtt->execute([$studentId]);
 $liveAttendanceRecords = $stmtLiveAtt->fetchAll();
 $liveJoinCount = count($liveAttendanceRecords);
 
-// 4. Daily attendance log
-$stmt = $pdo->prepare('SELECT a.*, c.title as course_title, c.course_code FROM attendance a JOIN courses c ON a.course_id = c.id WHERE a.student_id = ? ORDER BY a.date DESC LIMIT 20');
+// 4. Daily attendance log (up to last 65 days ~ 2 months)
+$stmt = $pdo->prepare('SELECT a.*, c.title as course_title, c.course_code FROM attendance a JOIN courses c ON a.course_id = c.id WHERE a.student_id = ? AND a.date >= DATE_SUB(CURDATE(), INTERVAL 65 DAY) ORDER BY a.date DESC, c.course_code ASC');
 $stmt->execute([$studentId]);
 $recentLog = $stmt->fetchAll();
 ?>
@@ -186,9 +186,26 @@ $recentLog = $stmt->fetchAll();
       </div>
     </div>
 
-    <!-- SECTION 3: RECENT ATTENDANCE LOG -->
+    <!-- SECTION 3: RECENT ATTENDANCE LOG & DATE FILTER -->
     <div class="glass-card">
-      <h5 class="section-title mb-4"><i class="bi bi-list-check text-accent"></i> Daily Class Log History</h5>
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+          <h5 class="section-title mb-0"><i class="bi bi-list-check text-accent"></i> Daily Class Log History</h5>
+          <small class="text-secondary">Choose any previous date or browse the past 2 months of your attendance</small>
+        </div>
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <button type="button" class="btn-glass btn-sm px-2" id="stuAttPrevBtn" title="Previous Day"><i class="bi bi-chevron-left"></i> Prev</button>
+          <input type="date" id="stuAttDateInput" class="form-control form-control-glass form-control-sm" style="width:auto; min-width:165px;" value="<?= date('Y-m-d', strtotime('-1 day')) ?>" max="<?= date('Y-m-d') ?>" aria-label="Filter attendance by date">
+          <button type="button" class="btn-glass btn-sm px-2" id="stuAttNextBtn" title="Next Day">Next <i class="bi bi-chevron-right"></i></button>
+          <button type="button" class="btn-primary-glow btn-sm px-3" id="stuAttAllBtn">All (Last 2 Months)</button>
+        </div>
+      </div>
+
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <span class="badge badge-glass badge-blue" id="stuAttViewLabel">Showing: Last 2 Months</span>
+        <span class="small text-secondary" id="stuAttRecordCount"><?= count($recentLog) ?> record(s)</span>
+      </div>
+
       <div class="table-responsive">
         <table class="glass-table">
           <thead>
@@ -196,17 +213,18 @@ $recentLog = $stmt->fetchAll();
               <th>Date</th>
               <th>Course</th>
               <th>Status</th>
+              <th>Course Attendance %</th>
               <th>Verification Mode</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody id="stuAttHistoryBody">
             <?php if (empty($recentLog)): ?>
-              <tr><td colspan="4" class="text-center py-4 text-secondary">No daily attendance logged yet.</td></tr>
+              <tr><td colspan="5" class="text-center py-4 text-secondary">No daily attendance logged yet.</td></tr>
             <?php else: ?>
               <?php foreach ($recentLog as $log): ?>
                 <tr>
                   <td><i class="bi bi-calendar3 me-1 text-accent"></i> <?= formatDate($log['date']) ?></td>
-                  <td class="fw-bold"><?= $log['course_code'] ?> - <?= sanitize($log['course_title']) ?></td>
+                  <td class="fw-bold"><?= sanitize($log['course_code']) ?> - <?= sanitize($log['course_title']) ?></td>
                   <td>
                     <?php if ($log['status'] == 'present'): ?>
                       <span class="badge badge-glass badge-green">Present</span>
@@ -216,6 +234,7 @@ $recentLog = $stmt->fetchAll();
                       <span class="badge badge-glass badge-red">Absent</span>
                     <?php endif; ?>
                   </td>
+                  <td><span class="fw-semibold"><?= number_format($rate, 1) ?>%</span></td>
                   <td><span class="text-secondary small">Faculty Academic Register</span></td>
                 </tr>
               <?php endforeach; ?>
@@ -231,5 +250,128 @@ $recentLog = $stmt->fetchAll();
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="../assets/js/theme.js"></script>
 <script src="../assets/js/main.js"></script>
+<script>
+(function () {
+  const dateInput = document.getElementById('stuAttDateInput');
+  const prevBtn = document.getElementById('stuAttPrevBtn');
+  const nextBtn = document.getElementById('stuAttNextBtn');
+  const allBtn = document.getElementById('stuAttAllBtn');
+  const viewLabel = document.getElementById('stuAttViewLabel');
+  const countEl = document.getElementById('stuAttRecordCount');
+  const tbody = document.getElementById('stuAttHistoryBody');
+
+  if (!dateInput || !tbody) return;
+  let seq = 0;
+
+  function escHtml(v) {
+    return String(v ?? '').replace(/[&<>"']/g, ch => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[ch]));
+  }
+
+  function shiftIsoDate(iso, deltaDays) {
+    const base = /^\d{4}-\d{2}-\d{2}$/.test(iso) ? iso : new Date().toISOString().slice(0, 10);
+    const dt = new Date(base + 'T12:00:00Z');
+    dt.setUTCDate(dt.getUTCDate() + deltaDays);
+    return dt.toISOString().slice(0, 10);
+  }
+
+  function statusBadgeHtml(st) {
+    const val = String(st || '').toLowerCase();
+    if (val === 'present') return '<span class="badge badge-glass badge-green">Present</span>';
+    if (val === 'late') return '<span class="badge badge-glass badge-orange">Late</span>';
+    return '<span class="badge badge-glass badge-red">Absent</span>';
+  }
+
+  async function loadStudentAttendanceLog(mode) {
+    const curSeq = ++seq;
+    const isAll = mode === 'all';
+    const dateVal = dateInput.value;
+
+    if (allBtn) {
+      allBtn.classList.toggle('btn-primary-glow', isAll);
+      allBtn.classList.toggle('btn-glass', !isAll);
+    }
+
+    tbody.innerHTML = '<tr><td colspan="5" class="text-center py-4 text-secondary"><span class="spinner-border spinner-border-sm me-2"></span>Loading records...</td></tr>';
+
+    try {
+      const url = isAll
+        ? '../api/attendance.php?scope=student&mode=all'
+        : `../api/attendance.php?scope=student&mode=date&date=${encodeURIComponent(dateVal)}`;
+
+      const res = await fetch(url, { credentials: 'same-origin' });
+      const data = await res.json();
+      if (curSeq !== seq) return;
+      if (!data.success) throw new Error(data.message || 'Unable to load attendance.');
+
+      const records = Array.isArray(data.records) ? data.records : [];
+      if (viewLabel) {
+        viewLabel.textContent = isAll ? 'Showing: Last 2 Months' : ('Selected Date: ' + (data.formatted_date || dateVal));
+      }
+      if (countEl) {
+        countEl.textContent = records.length + ' record(s)';
+      }
+
+      if (records.length === 0) {
+        const msg = isAll
+          ? 'No daily attendance logged in the past 2 months.'
+          : `Attendance has not been recorded for ${escHtml(data.formatted_date || dateVal)}.`;
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="5" class="text-center py-4">
+              <div class="d-inline-flex flex-column align-items-center gap-1 text-secondary">
+                <i class="bi bi-calendar-x fs-4 text-primary opacity-75"></i>
+                <div class="fw-semibold">${msg}</div>
+                <small>Try selecting another date or click "All (Last 2 Months)".</small>
+              </div>
+            </td>
+          </tr>`;
+        return;
+      }
+
+      tbody.innerHTML = records.map(r => {
+        const pct = Number(r.course_percentage ?? 0).toFixed(1);
+        const pctCls = Number(pct) >= 75 ? 'text-success' : 'text-danger';
+        return `
+          <tr>
+            <td><i class="bi bi-calendar3 me-1 text-accent"></i> ${escHtml(r.formatted_date || r.date)}</td>
+            <td class="fw-bold">${escHtml(r.course_code)} - ${escHtml(r.course_title)}</td>
+            <td>${statusBadgeHtml(r.status)}</td>
+            <td><span class="fw-bold ${pctCls}">${pct}%</span></td>
+            <td><span class="text-secondary small">Faculty Academic Register</span></td>
+          </tr>`;
+      }).join('');
+    } catch (err) {
+      if (curSeq !== seq) return;
+      console.error('Failed to load attendance history:', err);
+      tbody.innerHTML = '<tr><td colspan="5" class="text-center py-4 text-danger">Failed to load attendance history.</td></tr>';
+    }
+  }
+
+  dateInput.addEventListener('change', () => loadStudentAttendanceLog('date'));
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      dateInput.value = shiftIsoDate(dateInput.value, -1);
+      loadStudentAttendanceLog('date');
+    });
+  }
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      const nextIso = shiftIsoDate(dateInput.value, 1);
+      const maxIso = dateInput.max || new Date().toISOString().slice(0, 10);
+      if (nextIso <= maxIso) {
+        dateInput.value = nextIso;
+        loadStudentAttendanceLog('date');
+      }
+    });
+  }
+  if (allBtn) {
+    allBtn.addEventListener('click', () => loadStudentAttendanceLog('all'));
+  }
+
+  loadStudentAttendanceLog('all');
+})();
+</script>
 </body>
 </html>
